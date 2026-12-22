@@ -1,0 +1,95 @@
+/* =====================================================================
+   Landing page - shared layout (light + dark)
+   ---------------------------------------------------------------------
+   Layout rules that both themes share, so dark mode keeps exactly the
+   light-mode layout. Light colors live in index.css; dark colors live
+   in landing-dark.css and only change colors, never layout.
+
+   1. Tokens
+   2. Category cards   - number badge on top, name at the bottom
+   3. Simulation       - monospace kicker, avatar beside the message
+   4. Feature cards    - number badge + navy dash
+   5. Footer           - copyright under the brand blurb
+   ===================================================================== */
+
+/* 1. Tokens ----------------------------------------------------------- */
+.landing-page:is(.is-light-mode, .is-dark-mode) {
+  --ml-navy: #11162d;
+  --ml-ink: #171b35;
+  --ml-mint-card: rgba(220, 255, 244, .82);
+  --ml-card-border: #294e60;
+}
+
+/* 2. Category cards --------------------------------------------------- */
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-card {
+  border-color: var(--ml-card-border);
+  background: var(--ml-mint-card);
+  color: var(--ml-ink);
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-card-top { display: flex; }
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-number {
+  background: var(--ml-navy);
+  color: #fff;
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-card b { white-space: normal; }
+
+/* 3. Simulation ------------------------------------------------------- */
+.landing-page:is(.is-light-mode, .is-dark-mode) .simulation-intro .simulation-kicker {
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+/* Name and age on top, avatar beside the message, action centered. */
+.landing-page:is(.is-light-mode, .is-dark-mode) .chat-body > div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .patient-profile-heading { display: contents; }
+.landing-page:is(.is-light-mode, .is-dark-mode) .patient-profile-heading > div:not(.patient-avatar) { grid-column: 1 / -1; grid-row: 1; }
+.landing-page:is(.is-light-mode, .is-dark-mode) .patient-profile-heading .patient-avatar {
+  grid-column: 1;
+  grid-row: 2;
+  width: 52px;
+  height: 52px;
+  margin-top: 14px;
+  justify-self: center;
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .patient-full-message { grid-column: 2; grid-row: 2; }
+.landing-page:is(.is-light-mode, .is-dark-mode) .chat-assess-link {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: center;
+  margin-top: 16px;
+}
+
+/* 4. Feature cards ---------------------------------------------------- */
+.landing-page:is(.is-light-mode, .is-dark-mode) .feature-card-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Navy dash on the right, as in the reference */
+.landing-page:is(.is-light-mode, .is-dark-mode) .feature-card-top::after {
+  content: '';
+  width: 34px;
+  height: 7px;
+  border-radius: 5px;
+  background: var(--ml-navy);
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .feature-card .feature-number {
+  background: var(--ml-navy);
+  color: #f7fbff;
+}
+
+/* 5. Footer ----------------------------------------------------------- */
+@media (min-width: 761px) {
+  .landing-page:is(.is-light-mode, .is-dark-mode) .landing-footer .footer-copyright {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    border-top: 0;
+  }
+}

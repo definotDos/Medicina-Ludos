@@ -1,0 +1,391 @@
+/* =====================================================================
+   Landing page - Dark theme
+   ---------------------------------------------------------------------
+   A dark version of the mint light theme. It uses the same layout
+   (see landing-layout.css) and changes COLORS ONLY: no sizes, spacing,
+   order or display values, so both themes line up exactly.
+
+   Every rule is scoped to `.landing-page.is-dark-mode`.
+
+   1. Palette tokens
+   2. Page + navigation
+   3. Shared pieces    - eyebrows, buttons, section titles
+   4. Hero + live scenario
+   5. Categories
+   6. Simulation
+   7. Learning features
+   8. Call to action + footer
+   ===================================================================== */
+
+/* 1. Palette tokens --------------------------------------------------- */
+.landing-page.is-dark-mode {
+  /* Surfaces, from the page background up to raised cards */
+  --dk-page: #0a1519;
+  --dk-surface: #11232a;      /* main panels: hero, cards, footer */
+  --dk-surface-2: #0e1e24;    /* inset areas: scene, chat card */
+  --dk-surface-3: #18313a;    /* raised details: bubble, caption, header */
+  --dk-border: #2a4a53;
+  --dk-border-soft: rgba(111, 227, 204, .16);
+
+  /* Text */
+  --dk-ink: #e8f4f2;          /* headings */
+  --dk-ink-2: #b2c8c7;        /* body copy */
+  --dk-ink-3: #8aa6a7;        /* small, muted copy */
+
+  /* Mint accent (the light theme's teal, brightened for dark) */
+  --dk-accent: #5adcc4;
+  --dk-accent-soft: #a5e8d2;
+  --dk-accent-bg: rgba(90, 220, 196, .14);
+  --dk-on-accent: #062421;     /* text on mint buttons/badges */
+  --dk-accent-edge: #1d7a6e;   /* 3D edge under mint buttons */
+
+  --dk-shadow: 0 10px 24px rgba(0, 0, 0, .32);
+  --dk-shine: inset 0 1px 0 rgba(255, 255, 255, .05);
+
+  /* Tokens used by landing-layout.css */
+  --ml-navy: var(--dk-accent-soft);
+  --ml-ink: var(--dk-ink);
+  --ml-mint-card: var(--dk-surface);
+  --ml-card-border: var(--dk-border);
+
+  color: var(--dk-ink);
+}
+
+/* 2. Page + navigation ------------------------------------------------ */
+/* Grid background: three fixed layers behind the content.
+     shell     - dark base + vignette
+     ::before  - mint grid (minor 32px / major 160px), slowly drifting,
+                 faded out toward the edges
+     ::after   - soft glows that breathe + a monitor-style scan line   */
+.landing-shell:has(.landing-page.is-dark-mode) {
+  --grid-minor: 32px;
+  --grid-major: 160px;
+  --grid-line: rgba(90, 220, 196, .06);
+  --grid-line-major: rgba(90, 220, 196, .13);
+
+  position: relative;
+  isolation: isolate;
+  color: #e8f4f2;
+  background-color: #0a1519;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(42, 140, 126, .16), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(4, 10, 12, .8), transparent 70%);
+  background-size: auto;
+  background-attachment: fixed;
+}
+
+.landing-shell:has(.landing-page.is-dark-mode)::before,
+.landing-shell:has(.landing-page.is-dark-mode)::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Grid lines */
+.landing-shell:has(.landing-page.is-dark-mode)::before {
+  background-image:
+    linear-gradient(var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    var(--grid-major) var(--grid-major),
+    var(--grid-major) var(--grid-major),
+    var(--grid-minor) var(--grid-minor),
+    var(--grid-minor) var(--grid-minor);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+  animation: ml-grid-drift 48s linear infinite;
+}
+
+/* Glows + scan line */
+.landing-shell:has(.landing-page.is-dark-mode)::after {
+  background-image:
+    linear-gradient(to bottom, transparent, rgba(90, 220, 196, .07) 45%, rgba(90, 220, 196, .14) 50%, transparent 52%),
+    radial-gradient(circle at 12% 18%, rgba(90, 220, 196, .14), transparent 32%),
+    radial-gradient(circle at 88% 72%, rgba(45, 150, 170, .13), transparent 34%);
+  background-size: 100% 260px, auto, auto;
+  background-repeat: no-repeat;
+  animation:
+    ml-scan 11s linear infinite,
+    ml-glow 9s ease-in-out infinite alternate;
+}
+
+@keyframes ml-grid-drift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to {
+    background-position:
+      var(--grid-major) var(--grid-major),
+      var(--grid-major) var(--grid-major),
+      var(--grid-major) var(--grid-major),
+      var(--grid-major) var(--grid-major);
+  }
+}
+@keyframes ml-scan {
+  from { background-position: 0 -260px, 0 0, 0 0; }
+  to   { background-position: 0 calc(100vh + 260px), 0 0, 0 0; }
+}
+@keyframes ml-glow {
+  from { opacity: .7; }
+  to   { opacity: 1; }
+}
+
+/* Respect users who turn off motion: keep the grid, stop the effects. */
+@media (prefers-reduced-motion: reduce) {
+  .landing-shell:has(.landing-page.is-dark-mode)::before,
+  .landing-shell:has(.landing-page.is-dark-mode)::after { animation: none; }
+}
+/* Smaller screens: a tighter grid fits better. */
+@media (max-width: 620px) {
+  .landing-shell:has(.landing-page.is-dark-mode) {
+    --grid-minor: 24px;
+    --grid-major: 120px;
+  }
+}
+
+.landing-page.is-dark-mode .landing-nav {
+  border-color: var(--dk-border);
+  background-color: #10232a;
+  box-shadow: 0 4px 0 #061014, var(--dk-shine);
+}
+.landing-page.is-dark-mode .landing-nav .ml-brand > span { color: var(--dk-ink); }
+
+.landing-page.is-dark-mode .landing-links a,
+.landing-page.is-dark-mode .landing-account > a:not(.landing-vector-link) {
+  border-color: #2e7d75;
+  background: #173139;
+  color: var(--dk-ink);
+  box-shadow: 0 3px 0 #061014;
+}
+.landing-page.is-dark-mode .landing-links a:hover,
+.landing-page.is-dark-mode .landing-account > a:not(.landing-vector-link):hover {
+  border-color: var(--dk-accent);
+  background: #1e3f48;
+}
+/* Register is the main action, so it gets the mint accent. */
+.landing-page.is-dark-mode .landing-account .nav-register,
+.landing-page.is-dark-mode .landing-account .nav-register:hover {
+  border-color: var(--dk-accent);
+  background: var(--dk-accent);
+  color: var(--dk-on-accent);
+  box-shadow: 0 3px 0 var(--dk-accent-edge);
+}
+.landing-page.is-dark-mode .landing-account .nav-register:hover { filter: brightness(1.08); }
+
+/* The nav icons are navy SVGs; draw them light so they stay visible. */
+.landing-page.is-dark-mode .landing-vector-link img { filter: brightness(0) invert(.9); }
+.landing-page.is-dark-mode .landing-vector-link:hover img { filter: brightness(0) invert(1); }
+
+.landing-page.is-dark-mode :is(a, button):focus-visible {
+  outline: 2px solid var(--dk-accent);
+  outline-offset: 3px;
+}
+
+/* 3. Shared pieces ---------------------------------------------------- */
+.landing-page.is-dark-mode .eyebrow {
+  background: var(--dk-surface-3);
+  color: var(--dk-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--dk-border-soft);
+}
+.landing-page.is-dark-mode .eyebrow.mint {
+  background: var(--dk-accent-bg);
+  color: var(--dk-accent);
+}
+.landing-page.is-dark-mode .hero-copy > .eyebrow,
+.landing-page.is-dark-mode .window-top .eyebrow { color: var(--dk-accent-soft); }
+
+.landing-page.is-dark-mode .solid-button,
+.landing-page.is-dark-mode .hero-actions .solid-button,
+.landing-page.is-dark-mode .cta-panel .solid-button {
+  border-color: var(--dk-accent);
+  background: var(--dk-accent);
+  color: var(--dk-on-accent);
+  box-shadow: 0 4px 0 var(--dk-accent-edge), 0 8px 16px rgba(0, 0, 0, .3);
+}
+.landing-page.is-dark-mode .solid-button:hover { filter: brightness(1.08); }
+
+.landing-page.is-dark-mode .hero-copy h1,
+.landing-page.is-dark-mode .section-title h2,
+.landing-page.is-dark-mode .simulation-intro h2,
+.landing-page.is-dark-mode .simulation-intro h3,
+.landing-page.is-dark-mode .cta-panel h2 { color: var(--dk-ink); text-shadow: none; }
+
+.landing-page.is-dark-mode .hero-copy h1 em,
+.landing-page.is-dark-mode .category-section .category-title-accent { color: var(--dk-accent); }
+
+.landing-page.is-dark-mode .hero-copy p,
+.landing-page.is-dark-mode .section-title p,
+.landing-page.is-dark-mode .simulation-intro p,
+.landing-page.is-dark-mode .cta-panel p { color: var(--dk-ink-2); }
+
+/* Divider lines on either side of the section labels (same geometry as light). */
+.landing-page.is-dark-mode .category-section .section-title::before,
+.landing-page.is-dark-mode .features-section .section-title::before {
+  border-color: var(--dk-border);
+  background: linear-gradient(to right,
+    #2f5a5f 0,
+    #2f5a5f calc(50% - 96px),
+    transparent calc(50% - 96px),
+    transparent calc(50% + 96px),
+    #2f5a5f calc(50% + 96px),
+    #2f5a5f 100%);
+}
+
+/* 4. Hero + live scenario --------------------------------------------- */
+.landing-page.is-dark-mode .landing-hero {
+  border-color: var(--dk-border);
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(90, 220, 196, .09), transparent 40%),
+    linear-gradient(135deg, rgba(19, 40, 47, .95), rgba(13, 29, 35, .95));
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .35), var(--dk-shine);
+}
+.landing-page.is-dark-mode .hero-copy .hero-support::before { background: var(--dk-accent); }
+
+.landing-page.is-dark-mode .patient-window {
+  border-color: var(--dk-border);
+  background: var(--dk-surface);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .35), var(--dk-shine);
+}
+.landing-page.is-dark-mode .window-dots i { background: #3f8f86; }
+
+.landing-page.is-dark-mode .patient-scene {
+  border-color: #2f5a5f;
+  background-color: var(--dk-surface-2);
+  background-image:
+    linear-gradient(rgba(120, 200, 190, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 200, 190, .07) 1px, transparent 1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 8px 20px rgba(0, 0, 0, .25);
+}
+
+.landing-page.is-dark-mode .patient-scene > .landing-vitals {
+  border-color: var(--dk-border-soft);
+  background: rgba(12, 28, 33, .9);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .35), var(--dk-shine);
+  color: var(--dk-ink);
+}
+.landing-page.is-dark-mode .landing-vitals .vitals-title { color: var(--dk-accent-soft); }
+.landing-page.is-dark-mode .landing-vitals .vitals-wave path { stroke: var(--dk-accent); }
+.landing-page.is-dark-mode .landing-vitals strong { color: var(--dk-ink); }
+
+.landing-page.is-dark-mode .patient-caption {
+  border-color: var(--dk-border);
+  background: var(--dk-surface-3);
+  color: var(--dk-ink-2);
+  box-shadow: var(--dk-shine);
+}
+.landing-page.is-dark-mode .patient-caption-copy b { color: var(--dk-accent); }
+.landing-page.is-dark-mode .patient-caption-copy strong { color: var(--dk-ink); }
+.landing-page.is-dark-mode .plus-mark { background: var(--dk-accent-bg); color: var(--dk-accent); }
+
+/* 5. Categories ------------------------------------------------------- */
+/* Let the grid show through instead of a hard-edged band. */
+.landing-page.is-dark-mode .category-section::before {
+  border-color: transparent;
+  background: radial-gradient(ellipse at 50% 60%, rgba(90, 220, 196, .06), transparent 70%);
+  box-shadow: none;
+}
+
+/* Cards mirror the light reference: solid tile, clear outline, drop
+   shadow, number badge top-left, bold name bottom-left. Light theme
+   = light tile + dark badge, so dark theme = dark tile + light badge. */
+.landing-page.is-dark-mode .category-section .category-card {
+  border-color: #3a6470;
+  background: linear-gradient(160deg, #17323b 0%, #10242b 100%);
+  color: #f0f8f6;
+  box-shadow:
+    0 8px 15px rgba(0, 0, 0, .45),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+.landing-page.is-dark-mode .category-section .category-card b { color: #f0f8f6; }
+
+.landing-page.is-dark-mode .category-section .category-number {
+  background: var(--dk-accent-soft);
+  color: var(--dk-on-accent);
+}
+
+/* 6. Simulation ------------------------------------------------------- */
+.landing-page.is-dark-mode .simulation-card {
+  border-color: var(--dk-border);
+  background: var(--dk-surface);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, .35), var(--dk-shine);
+}
+.landing-page.is-dark-mode .simulation-intro .simulation-kicker { color: var(--dk-accent); }
+.landing-page.is-dark-mode .simulation-learning {
+  background: var(--dk-surface-3);
+  color: var(--dk-accent-soft);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .3), inset 0 0 0 1px var(--dk-border-soft);
+}
+
+.landing-page.is-dark-mode .chat-card {
+  border-color: #2f5a5f;
+  background: var(--dk-surface-2);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .35), var(--dk-shine);
+}
+.landing-page.is-dark-mode .chat-card::before {
+  background: linear-gradient(120deg, rgba(255, 255, 255, .04), transparent 42%);
+}
+.landing-page.is-dark-mode .chat-header {
+  border-color: rgba(255, 255, 255, .05);
+  background: var(--dk-surface-3);
+  color: var(--dk-accent-soft);
+}
+.landing-page.is-dark-mode .chat-header span:last-child { color: var(--dk-accent-soft); }
+.landing-page.is-dark-mode .patient-avatar { border-color: rgba(90, 220, 196, .45); }
+.landing-page.is-dark-mode .chat-patient-heading b { color: var(--dk-ink); }
+.landing-page.is-dark-mode .chat-patient-heading span { background: var(--dk-accent-bg); color: var(--dk-accent); }
+.landing-page.is-dark-mode .chat-body small { color: var(--dk-ink-3); }
+.landing-page.is-dark-mode .bubble {
+  border-color: var(--dk-border-soft);
+  background: var(--dk-surface-3);
+  color: #dcebea;
+  box-shadow: var(--dk-shine);
+}
+.landing-page.is-dark-mode .chat-assess-link {
+  background: var(--dk-accent);
+  color: var(--dk-on-accent);
+  box-shadow: 0 3px 0 var(--dk-accent-edge);
+}
+.landing-page.is-dark-mode .chat-assess-link:hover { filter: brightness(1.08); }
+
+/* 7. Learning features ------------------------------------------------ */
+.landing-page.is-dark-mode .features-section::before {
+  background-image:
+    radial-gradient(circle, rgba(90, 220, 196, .1) 0 2px, transparent 2.8px),
+    radial-gradient(ellipse at 50% 12%, rgba(30, 72, 76, .45), transparent 75%);
+}
+.landing-page.is-dark-mode .features-section .section-title .eyebrow { border-color: var(--dk-border-soft); }
+.landing-page.is-dark-mode .feature-card {
+  border-color: var(--dk-border);
+  background: var(--dk-surface);
+  color: var(--dk-ink);
+  box-shadow: 0 7px 12px rgba(0, 0, 0, .35), var(--dk-shine);
+}
+.landing-page.is-dark-mode .feature-card h3 { color: var(--dk-ink); }
+.landing-page.is-dark-mode .feature-card p { color: var(--dk-ink-2); }
+.landing-page.is-dark-mode .feature-card .feature-number {
+  background: var(--dk-accent-soft);
+  color: var(--dk-on-accent);
+}
+.landing-page.is-dark-mode .feature-card-top::after { background: var(--dk-accent); }
+
+/* 8. Call to action + footer ------------------------------------------ */
+.landing-page.is-dark-mode .cta-panel,
+.landing-page.is-dark-mode .landing-footer {
+  border-color: var(--dk-border);
+  background: var(--dk-surface);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .3), 0 12px 18px rgba(0, 0, 0, .3), var(--dk-shine);
+}
+.landing-page.is-dark-mode .landing-footer .ml-brand { color: var(--dk-ink); }
+.landing-page.is-dark-mode .landing-footer b { color: var(--dk-accent); }
+.landing-page.is-dark-mode .landing-footer p,
+.landing-page.is-dark-mode .landing-footer small { color: var(--dk-ink-3); }
+.landing-page.is-dark-mode .landing-footer > nav a { color: var(--dk-ink-2); }
+.landing-page.is-dark-mode .landing-footer > nav a:hover { color: var(--dk-accent); }
+.landing-page.is-dark-mode .landing-footer .footer-copyright { border-top-color: var(--dk-border-soft); }
+.landing-page.is-dark-mode .sdg span {
+  border-color: #5d7040;
+  background: #1f2919;
+  color: #d6e4a8;
+}

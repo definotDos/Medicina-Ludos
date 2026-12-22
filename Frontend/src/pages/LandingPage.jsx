@@ -1,43 +1,28 @@
 import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
-import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 
-import {
-  ArrowRight,
-  Award,
-  ClipboardCheck,
-  HeartPulse,
-  ShieldCheck,
-} from 'lucide-react';
+const THEME_KEY = 'ml-landing-theme';
 
-const categories = [
-  { name: 'Pharmacology', icon: '?' },
-  { name: 'Med-Surg', icon: '?' },
-  { name: 'Emergency / Trauma', icon: '?' },
-  { name: 'Pediatric', icon: '?' },
-  { name: 'Perioperative', icon: '?' },
-];
+const categories = ['Pharmacology', 'Med-Surg', 'Emergency / Trauma', 'Pediatric', 'Perioperative'];
 
 const learningFeatures = [
   {
-    icon: HeartPulse,
-    title: 'Clinical Ground Truth',
-    text: 'Verified by doctors and nurse educators.',
+    title: 'Clinical Foundations',
+    text: 'Build core nursing knowledge with guided practice.',
   },
   {
-    icon: ClipboardCheck,
     title: 'Validated Clinical Scenarios',
     text: 'Structured cases with choices, outcomes, and explanations.',
   },
   {
-    icon: Award,
-    title: 'Earn Tamper-Proof Credentials',
-    text: 'Build a record of learning achievements and badges.',
+    title: 'Track Your Progress',
+    text: 'Review your results and celebrate each milestone.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Blockchain-Verifiable Badges',
-    text: 'Credentials and scores designed to be verifiable.',
+    title: 'Safe Practice',
+    text: 'Learn from decisions in a low-risk environment.',
   },
 ];
 
@@ -112,7 +97,7 @@ function HeroSection() {
             <svg className="vitals-wave" viewBox="0 0 140 24" role="presentation"><path d="M1 14h35l8-1 7-10 7 18 8-14 7 7h66" /></svg>
             <b>HR <strong>82 bpm</strong></b>
             <b>BP <strong>120/80</strong></b>
-            <b>SpO2 <strong>98%</strong></b>
+            <b>SpO₂ <strong>98%</strong></b>
           </aside>
         </div>
         <div className="patient-caption">
@@ -136,11 +121,13 @@ function CategoriesSection() {
         <p>Explore the nursing areas covered by Medicina Ludus.</p>
       </div>
       <div className="category-row">
-        {categories.map(({ name }, index) => (
-          <Link key={name} to="/scenarios" className="category-card">
-            <span className="category-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        {categories.map((name, index) => (
+          <div key={name} className="category-card">
+            <span className="category-card-top" aria-hidden="true">
+              <span className="category-number">{String(index + 1).padStart(2, '0')}</span>
+            </span>
             <b>{name}</b>
-          </Link>
+          </div>
         ))}
       </div>
     </section>
@@ -158,7 +145,7 @@ function SimulationSection() {
         <span className="simulation-learning">INTERACTIVE LEARNING</span>
       </div>
       <div className="chat-card" aria-label="Example patient conversation">
-        <div className="chat-header"><span>VIRTUAL PATIENT - CASE 014</span><span aria-hidden="true">...</span></div>
+        <div className="chat-header"><span>VIRTUAL PATIENT · CASE 014</span><span aria-hidden="true">•••</span></div>
         <div className="chat-body">
           <div>
             <div className="patient-profile-heading">
@@ -167,10 +154,10 @@ function SimulationSection() {
               </div>
               <div>
                 <div className="chat-patient-heading"><b>DOS</b></div>
-                <small>22 years old <i aria-hidden="true">-</i> Inpatient</small>
+                <small>22 years old <i aria-hidden="true">·</i> Inpatient</small>
               </div>
             </div>
-            <div className="bubble patient-full-message">"I feel a little dizzy after my medication."</div>
+            <div className="bubble patient-full-message">“I feel a little dizzy after my medication.”</div>
             <Link to="/scenarios" className="chat-assess-link">Assess the patient <ArrowRight size={15} /></Link>
           </div>
         </div>
@@ -190,8 +177,9 @@ function FeaturesSection() {
       <div className="feature-grid">
         {learningFeatures.map(({ title, text }, index) => (
           <article className="feature-card" key={title}>
-            <span className="feature-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <span className="feature-dash" aria-hidden="true" />
+            <div className="feature-card-top" aria-hidden="true">
+              <span className="feature-number">{String(index + 1).padStart(2, '0')}</span>
+            </div>
             <h3>{title}</h3>
             <p>{text}</p>
           </article>
@@ -207,29 +195,32 @@ function LandingFooter() {
       <div className="footer-brand">
         <Brand />
         <p>A virtual learning space for smarter, safer clinical decisions.</p>
-        
       </div>
       <nav aria-label="Footer navigation">
         <b>QUICK LINKS</b>
         <a href="#features">ABOUT US</a>
         <a href="#categories">REFERENCES</a>
         <a href="#contact">CONTACT SUPPORT</a>
-        <a href="#contact">PRIVACY AND POLICY</a>
+        <a href="#contact">PRIVACY POLICY</a>
       </nav>
       <div className="sdg">
         <b>UN SUSTAINABLE DEVELOPMENT GOALS</b>
         <div><span><i>3</i>GOOD HEALTH<br />&amp; WELL-BEING</span><span><i>4</i>QUALITY<br />EDUCATION</span></div>
       </div>
-      <small className="footer-copyright">@Medicina Ludus 2027</small>
+      <small className="footer-copyright">© 2026 Medicina Ludus</small>
     </footer>
   );
 }
 
 export default function LandingPage() {
-  const [isLightMode, setIsLightMode] = useState(false);
+  const [isLightMode, setIsLightMode] = useState(() => localStorage.getItem(THEME_KEY) === 'light');
+
+  useEffect(() => {
+    localStorage.setItem(THEME_KEY, isLightMode ? 'light' : 'dark');
+  }, [isLightMode]);
 
   return (
-    <div className={`landing-page${isLightMode ? ' is-light-mode' : ''}`}>
+    <div className={`landing-page ${isLightMode ? 'is-light-mode' : 'is-dark-mode'}`}>
       <LandingHeader isLightMode={isLightMode} onToggleTheme={() => setIsLightMode((current) => !current)} />
       <main>
         <HeroSection />

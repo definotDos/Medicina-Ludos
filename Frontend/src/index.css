@@ -286,12 +286,6 @@ input[type='submit'],
   border-radius: 14px;
   background: rgba(226, 255, 247, .9);
   box-shadow: 0 4px 10px rgba(35, 98, 91, .1);
-  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-}
-.category-section .category-card:hover {
-  transform: translateY(-3px);
-  background: #effffb;
-  box-shadow: 0 8px 16px rgba(35, 98, 91, .16);
 }
 
 @media (max-width: 900px) {
@@ -745,10 +739,6 @@ body, button, input, select, textarea {
   align-self: end;
   flex: none;
 }
-.category-section .category-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 3px 5px 0 rgba(81, 145, 132, .2);
-}
 
 /* Numbered category tiles matching the compact mint reference layout. */
 .category-section { padding-inline: 28px; }
@@ -791,11 +781,6 @@ body, button, input, select, textarea {
   align-self: end;
   font: 700 16px/1.1 'Jersey 10', sans-serif;
   white-space: nowrap;
-}
-.category-section .category-card:hover {
-  border-color: #294e60;
-  background: rgba(220, 255, 244, .94);
-  box-shadow: 0 10px 18px rgba(26, 62, 72, .28);
 }
 @media (max-width: 760px) {
   .category-section .category-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -987,20 +972,32 @@ body, button, input, select, textarea {
 
 /* Hero glass surface */
 .landing-hero {
+  /* Layout */
   position: relative;
   isolation: isolate;
   overflow: hidden;
 
-  border: 1px solid rgba(30, 91, 104, 0.55);
-  background:
-    radial-gradient(ellipse at 78% 12%, rgba(255, 255, 255, 0.52), transparent 38%),
-    linear-gradient(135deg, rgba(233, 255, 249, 0.58), rgba(180, 239, 226, 0.34));
-  box-shadow:
-    0 20px 55px rgba(38, 112, 108, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  /* Stroke — #23A89D at 100% */
+  border: 2px solid #23A89D;
 
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  /* Glass fill — semi-transparent so the blur shows through */
+  background:
+    radial-gradient(ellipse at 78% 10%, rgba(255, 255, 255, 0.55), transparent 40%),
+    linear-gradient(135deg, rgba(233, 255, 249, 0.62), rgba(180, 239, 226, 0.38));
+
+  /* Frosted blur */
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+  /* Drop shadow (outer) + inner shadow (inset) */
+  box-shadow:
+    /* drop shadow */
+    0 24px 60px rgba(35, 168, 157, 0.22),
+    0 6px 16px rgba(22, 60, 75, 0.10),
+    /* inner shadow */
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 28px rgba(255, 255, 255, 0.45),
+    inset 0 -14px 32px rgba(35, 168, 157, 0.16);
 }
 
 /* Scenario glass surface */
@@ -1047,72 +1044,6 @@ body, button, input, select, textarea {
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Landing page dark mode palette */
-.landing-shell:has(.landing-page) {
-  color: #e6f3f3;
-  background-color: #071318;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(25, 98, 91, .2), transparent 48%),
-    linear-gradient(rgba(7, 19, 24, .94), rgba(7, 19, 24, .97)),
-    url('/assets/characters/Background.svg');
-  background-size: auto, auto, 680px auto;
-}
-.landing-page { color: #e6f3f3; }
-.landing-nav {
-  border-color: #24434b;
-  background: rgba(14, 30, 36, .92);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .2);
-}
-.landing-links a, .landing-account > a:not(.landing-vector-link) {
-  border-color: #31545a;
-  background: #172c33;
-  color: #e5f3f2;
-  box-shadow: none;
-}
-.landing-links a:hover, .landing-account > a:not(.landing-vector-link):hover,
-.landing-account .nav-register { background: #20433f; border-color: #4dd5bd; }
-.landing-hero {
-  border-color: #24464e;
-  background: radial-gradient(ellipse at 78% 12%, rgba(42, 102, 96, .2), transparent 42%),
-    linear-gradient(135deg, rgba(17, 37, 43, .97), rgba(11, 27, 33, .97));
-  box-shadow: 0 22px 60px rgba(0, 0, 0, .26), inset 0 1px rgba(255, 255, 255, .04);
-}
-.hero-copy h1, .section-title h2, .simulation-intro h3, .cta-panel h2 { color: #e8f4f2; }
-.hero-copy h1 em, .category-section .category-title-accent { color: #56d7c0; }
-.hero-copy p, .section-title p, .simulation-intro p, .cta-panel p { color: #a4bdbe; }
-.eyebrow { background: #17363c; color: #83e4d2; }
-.eyebrow.mint { background: rgba(57, 177, 154, .14); color: #6de0c9; }
-.solid-button { background: #36b99f; color: #06211f; box-shadow: 0 3px 0 #1b7569; }
-.hero-copy > .eyebrow, .hero-actions .solid-button, .window-top .eyebrow { color: #8cf0dc; }
-.patient-window, .simulation-card, .cta-panel, .landing-footer {
-  border-color: #29494e;
-  background: rgba(15, 34, 40, .94);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .2);
-}
-.patient-scene { border-color: #315b5d; background-color: #10252b; }
-.patient-caption { border-color: #315457; background: rgba(21, 48, 51, .78); color: #c5dedd; }
-.plus-mark { background: #173b3c; color: #66dfc9; }
-.category-section .section-title:before, .feature-dash { border-color: #315258; }
-.category-card, .feature-card {
-  border-color: #29474e;
-  background: #10252b;
-  color: #e0eeee;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .14);
-}
-.category-card:hover { border-color: #49cbb5; background: #153139; }
-.category-symbol, .category-card svg, .feature-icon { color: #69dfc9; }
-.feature-icon { background: #173b3c; }
-.feature-card h3 { color: #e0eeee; }
-.feature-card p, .landing-footer p, .landing-footer small { color: #91acad; }
-.chat-card { border-color: #31545a; background: #10252b; }
-.chat-header { background: #173b3e; color: #a0f0df; }
-.chat-body small { color: #9bb8b8; }
-.bubble { background: #1b353d; color: #d8e9e9; }
-.chat-body button { background: #36b99f; color: #06211f; }
-.landing-footer .ml-brand, .landing-footer b { color: #d7e9e8; }
-.landing-footer > nav a { color: #9bbab9; }
-.sdg span { border-color: #386b60; background: #183a34; color: #a7ead5; }
-
 /* Theme control */
 .theme-toggle {
   display: grid;
@@ -1150,11 +1081,9 @@ body, button, input, select, textarea {
 .landing-page.is-light-mode .landing-links a:hover,
 .landing-page.is-light-mode .landing-account > a:not(.landing-vector-link):hover { background: #183b55; }
 .landing-page.is-light-mode .landing-account .nav-register { border-color: #102a43; background: #102a43; }
+/* Light mode keeps the base hero glass (stroke, blur, drop + inner shadow) */
 .landing-page.is-light-mode .landing-hero {
-  border-color: #205063;
-  background: radial-gradient(ellipse at 78% 12%, rgba(255,255,255,.52), transparent 38%),
-    linear-gradient(135deg, rgba(233,255,249,.92), rgba(180,239,226,.84));
-  box-shadow: 0 20px 55px rgba(38,112,108,.12), inset 0 1px 0 rgba(255,255,255,.72);
+  border-color: #23A89D;
 }
 .landing-page.is-light-mode .hero-copy h1,
 .landing-page.is-light-mode .section-title h2,
@@ -1183,7 +1112,6 @@ body, button, input, select, textarea {
 .landing-page.is-light-mode .feature-dash { border-color: #719f97; }
 .landing-page.is-light-mode .category-card,
 .landing-page.is-light-mode .feature-card { border-color: #244e5a; background: #d7f7ef; color: #173b49; }
-.landing-page.is-light-mode .category-card:hover { border-color: #159e98; background: #d7f7ef; }
 .landing-page.is-light-mode .category-symbol,
 .landing-page.is-light-mode .category-card svg,
 .landing-page.is-light-mode .feature-icon { color: #159e98; }
@@ -1257,11 +1185,6 @@ body, button, input, select, textarea {
   text-transform: uppercase;
 }
 .chat-assess-link:hover { transform: translateY(-1px); }
-.landing-page:not(.is-light-mode) .simulation-intro h2 { color: #e8f4f2; }
-.landing-page:not(.is-light-mode) .simulation-intro p { color: #a4bdbe; }
-.landing-page:not(.is-light-mode) .simulation-points span { border-color: #31545a; background: #17363c; color: #a9d7d1; }
-.landing-page:not(.is-light-mode) .chat-patient-heading span { background: #173b3c; color: #a0d7cf; }
-.landing-page:not(.is-light-mode) .chat-assess-link { background: #36b99f; color: #06211f; }
 .landing-page.is-light-mode .simulation-intro h2 { color: #163c4b; }
 .landing-page.is-light-mode .simulation-intro p { color: #42616a; }
 .landing-page.is-light-mode .simulation-points span { border-color: #83c9bd; background: rgba(231, 255, 250, .65); color: #245c63; }
@@ -1407,21 +1330,6 @@ body, button, input, select, textarea {
   color: #a2e9d7;
   font-size: 12px;
 }
-.landing-page:not(.is-light-mode) .simulation-card {
-  border-color: #315960;
-  background: rgba(182, 245, 229, .86);
-  box-shadow: 0 8px 14px rgba(20, 58, 59, .28), inset 0 1px 0 rgba(255, 255, 255, .7);
-}
-.landing-page:not(.is-light-mode) .simulation-intro .simulation-kicker,
-.landing-page:not(.is-light-mode) .simulation-intro h2,
-.landing-page:not(.is-light-mode) .simulation-intro .simulation-description,
-.landing-page:not(.is-light-mode) .chat-patient-heading b,
-.landing-page:not(.is-light-mode) .chat-body small,
-.landing-page:not(.is-light-mode) .bubble { color: #292542; }
-.landing-page:not(.is-light-mode) .chat-card { border-color: rgba(255,255,255,.8); background: rgba(143,222,205,.65); }
-.landing-page:not(.is-light-mode) .chat-header { background: #112f4c; color: #a2e9d7; }
-.landing-page:not(.is-light-mode) .bubble { background: rgba(236,237,249,.8); }
-.landing-page:not(.is-light-mode) .chat-assess-link { background: #12334e; color: #a2e9d7; }
 @media (max-width: 760px) {
   .simulation-card { min-height: 0; margin: 26px 0 0; padding: 24px; grid-template-columns: 1fr; gap: 24px; }
   .simulation-intro { max-width: 100%; }
@@ -1545,165 +1453,10 @@ body, button, input, select, textarea {
 .chat-assess-link {
   box-shadow: 0 3px 8px rgba(12, 49, 67, .17), inset 0 1px 0 rgba(255,255,255,.1);
 }
-.landing-page:not(.is-light-mode) .chat-card {
-  border-color: rgba(255, 255, 255, .76);
-  background:
-    radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, .52), transparent 45%),
-    linear-gradient(145deg, rgba(231, 255, 250, .68), rgba(139, 218, 203, .52));
-  box-shadow: 0 14px 28px rgba(19, 77, 75, .18), inset 0 1px 0 rgba(255,255,255,.88), inset 0 -1px 0 rgba(35,112,105,.08);
-}
-.landing-page:not(.is-light-mode) .chat-body small { color: #426a70; }
-.landing-page:not(.is-light-mode) .bubble {
-  border-color: rgba(255, 255, 255, .88);
-  background: linear-gradient(120deg, rgba(235,241,250,.84), rgba(215,232,240,.78));
-}
 @media (max-width: 480px) {
   .chat-body { grid-template-columns: 44px minmax(0, 1fr); gap: 11px; padding: 18px 12px; }
 }
 
-/* Landing dark mode: keep every surface on the same calm midnight and teal palette. */
-.landing-shell:has(.landing-page:not(.is-light-mode)) {
-  background-color: #08151a;
-  background-image:
-    radial-gradient(ellipse at 50% -8%, rgba(31, 113, 102, .22), transparent 52%),
-    linear-gradient(rgba(8, 21, 26, .96), rgba(8, 21, 26, .985)),
-    url('/assets/characters/Background.svg');
-}
-.landing-page:not(.is-light-mode) {
-  --landing-ink: #e8f4f2;
-  --landing-muted: #a9bfbe;
-  --landing-subtle: #809b9d;
-  --landing-surface: #102229;
-  --landing-surface-raised: #142b32;
-  --landing-border: #29474e;
-  --landing-accent: #66dec6;
-  --landing-accent-ink: #06231f;
-  color: var(--landing-ink);
-}
-.landing-page:not(.is-light-mode) .landing-nav {
-  min-height: 64px;
-  padding: 7px 16px;
-  border-color: rgba(105, 176, 166, .28);
-  background: rgba(13, 31, 37, .94);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .2), inset 0 1px rgba(255,255,255,.04);
-}
-.landing-page:not(.is-light-mode) .landing-links a,
-.landing-page:not(.is-light-mode) .landing-account > a:not(.landing-vector-link) {
-  min-height: 38px;
-  border: 1px solid #31545a;
-  border-radius: 9px;
-  background: #172c33;
-  color: #dcebea;
-  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
-}
-.landing-page:not(.is-light-mode) .landing-links a:hover,
-.landing-page:not(.is-light-mode) .landing-account > a:not(.landing-vector-link):hover {
-  border-color: #58cdb8;
-  background: #1b3c40;
-}
-.landing-page:not(.is-light-mode) .landing-account .nav-register {
-  border-color: #66dec6;
-  background: #66dec6;
-  color: #06231f;
-}
-.landing-page:not(.is-light-mode) .landing-account .nav-register:hover { background: #8be9d5; }
-.landing-page:not(.is-light-mode) .landing-hero {
-  border-color: var(--landing-border);
-  background: radial-gradient(ellipse at 82% 12%, rgba(45, 121, 109, .2), transparent 42%),
-    linear-gradient(135deg, rgba(17, 37, 43, .98), rgba(10, 25, 31, .98));
-  box-shadow: 0 22px 60px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.045);
-}
-.landing-page:not(.is-light-mode) .hero-copy h1,
-.landing-page:not(.is-light-mode) .section-title h2,
-.landing-page:not(.is-light-mode) .simulation-intro h2,
-.landing-page:not(.is-light-mode) .cta-panel h2 { color: var(--landing-ink); }
-.landing-page:not(.is-light-mode) .hero-copy h1 em,
-.landing-page:not(.is-light-mode) .category-title-accent { color: var(--landing-accent); }
-.landing-page:not(.is-light-mode) .hero-copy p,
-.landing-page:not(.is-light-mode) .section-title p,
-.landing-page:not(.is-light-mode) .simulation-intro p,
-.landing-page:not(.is-light-mode) .cta-panel p { color: var(--landing-muted); }
-.landing-page:not(.is-light-mode) .eyebrow { background: #19373c; color: #92e8d7; }
-.landing-page:not(.is-light-mode) .eyebrow.mint { background: rgba(79, 196, 172, .13); color: #82e7d2; }
-.landing-page:not(.is-light-mode) .solid-button,
-.landing-page:not(.is-light-mode) .chat-assess-link {
-  min-height: 46px;
-  border: 1px solid #80ead5;
-  border-radius: 10px;
-  background: #66dec6;
-  color: var(--landing-accent-ink);
-  box-shadow: 0 5px 14px rgba(32, 164, 141, .2);
-  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
-}
-.landing-page:not(.is-light-mode) .solid-button:hover,
-.landing-page:not(.is-light-mode) .chat-assess-link:hover {
-  transform: translateY(-2px);
-  background: #8be9d5;
-  box-shadow: 0 8px 18px rgba(32, 164, 141, .25);
-}
-.landing-page:not(.is-light-mode) .patient-window,
-.landing-page:not(.is-light-mode) .simulation-card,
-.landing-page:not(.is-light-mode) .cta-panel,
-.landing-page:not(.is-light-mode) .landing-footer {
-  border: 1px solid var(--landing-border);
-  background: linear-gradient(145deg, rgba(17, 39, 46, .98), rgba(13, 30, 36, .98));
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .2), inset 0 1px rgba(255,255,255,.035);
-}
-.landing-page:not(.is-light-mode) .patient-scene {
-  border-color: #31565a;
-  background-color: #10242a;
-  background-image: linear-gradient(rgba(106, 155, 157, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(106, 155, 157, .12) 1px, transparent 1px);
-}
-.landing-page:not(.is-light-mode) .patient-caption { border-color: #2d5152; background: #142e33; color: #c7ddda; }
-.landing-page:not(.is-light-mode) .plus-mark { background: #1b4442; color: var(--landing-accent); }
-.landing-page:not(.is-light-mode) .category-card,
-.landing-page:not(.is-light-mode) .feature-card {
-  border-color: var(--landing-border);
-  background: linear-gradient(145deg, #142b32, #102229);
-  color: var(--landing-ink);
-  box-shadow: 0 8px 20px rgba(0,0,0,.15), inset 0 1px rgba(255,255,255,.025);
-  transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
-}
-.landing-page:not(.is-light-mode) .category-card { min-height: 108px; }
-.landing-page:not(.is-light-mode) .category-card:hover {
-  transform: translateY(-3px);
-  border-color: #4bbfae;
-  background: #17343a;
-  box-shadow: 0 12px 24px rgba(0,0,0,.2);
-}
-.landing-page:not(.is-light-mode) .category-number,
-.landing-page:not(.is-light-mode) .feature-number { background: #1a4141; color: #91e8d8; }
-.landing-page:not(.is-light-mode) .feature-dash { border-color: var(--landing-accent); }
-.landing-page:not(.is-light-mode) .feature-card h3 { color: var(--landing-ink); }
-.landing-page:not(.is-light-mode) .feature-card p,
-.landing-page:not(.is-light-mode) .landing-footer p,
-.landing-page:not(.is-light-mode) .landing-footer small { color: var(--landing-muted); }
-.landing-page:not(.is-light-mode) .simulation-card { border-radius: 20px; }
-.landing-page:not(.is-light-mode) .chat-card {
-  border-color: #31575a;
-  background: linear-gradient(145deg, #142f35, #10262d);
-  box-shadow: 0 12px 28px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.04);
-}
-.landing-page:not(.is-light-mode) .chat-header { border-color: rgba(255,255,255,.04); background: #1c4144; color: #a9f0df; }
-.landing-page:not(.is-light-mode) .chat-patient-heading b { color: var(--landing-ink); }
-.landing-page:not(.is-light-mode) .chat-body small { color: var(--landing-subtle); }
-.landing-page:not(.is-light-mode) .bubble { border-color: #315158; background: #1a343b; color: #e0eeee; box-shadow: none; }
-.landing-page:not(.is-light-mode) .chat-assess-link { padding-inline: 15px; }
-.landing-page:not(.is-light-mode) .landing-footer .ml-brand,
-.landing-page:not(.is-light-mode) .landing-footer b { color: var(--landing-ink); }
-.landing-page:not(.is-light-mode) .landing-footer > nav a { color: var(--landing-muted); }
-.landing-page:not(.is-light-mode) .landing-footer > nav a:hover { color: var(--landing-accent); }
-.landing-page:not(.is-light-mode) .landing-footer .footer-copyright { border-color: rgba(150, 190, 187, .18); }
-.landing-page:not(.is-light-mode) .sdg span { border-color: #3b6b5e; background: #17372f; color: #c0eddb; }
-.landing-page:not(.is-light-mode) .section-title::before { background: linear-gradient(to right, #315b5a 0, #315b5a calc(50% - 96px), transparent calc(50% - 96px), transparent calc(50% + 96px), #315b5a calc(50% + 96px), #315b5a 100%); }
-.landing-page:not(.is-light-mode) :is(a, button):focus-visible { outline: 3px solid #8be9d5; outline-offset: 4px; }
-@media (max-width: 760px) {
-  .landing-page:not(.is-light-mode) .landing-nav { gap: 10px; }
-  .landing-page:not(.is-light-mode) .landing-links { gap: 5px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .landing-page:not(.is-light-mode) *, .landing-page:not(.is-light-mode) *::before, .landing-page:not(.is-light-mode) *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
-}
 
 /* Student dashboard profile card */
 .dashboard-page { width: 100%; }
@@ -2213,169 +1966,6 @@ body, button, input, select, textarea {
     #000000 61%, #000000 100%);
 }
 
-/* Restore readable contrast on the simulation intro in dark mode. */
-.landing-page:not(.is-light-mode) .simulation-intro .simulation-kicker {
-  color: #b7f5e6;
-  background: #173b3d;
-}
-.landing-page:not(.is-light-mode) .simulation-intro .simulation-description {
-  color: #d0dddc;
-}
-.landing-page:not(.is-light-mode) .simulation-intro .simulation-learning {
-  color: #b7f5e6;
-  background: #173b3d;
-}
-
-/* Clear, evenly spaced dark theme grid with wider alignment guides. */
-.landing-shell:has(.landing-page:not(.is-light-mode)) {
-  background-color: #081519;
-  background-image:
-    linear-gradient(rgba(116, 196, 190, .12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(116, 196, 190, .12) 1px, transparent 1px),
-    linear-gradient(rgba(116, 196, 190, .12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(116, 196, 190, .12) 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 0%, rgba(35, 114, 108, .2), transparent 58%);
-  background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px, auto;
-  background-position: center top;
-  background-attachment: fixed;
-}
-
-/* Keep the dark mode background grid consistent across the full page. */
-.landing-shell:has(.landing-page:not(.is-light-mode)) {
-  background-color: #081519;
-  background-image:
-    linear-gradient(rgba(137, 206, 201, .09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(137, 206, 201, .09) 1px, transparent 1px),
-    radial-gradient(ellipse at 20% 8%, rgba(42, 126, 118, .18), transparent 38%),
-    radial-gradient(ellipse at 85% 40%, rgba(44, 92, 119, .14), transparent 40%);
-  background-size: 40px 40px, 40px 40px, auto, auto;
-  background-position: center top;
-  background-attachment: fixed;
-}
-
-/* Dark landing page: an ordered grid under soft glass panels. */
-.landing-shell:has(.landing-page:not(.is-light-mode)) {
-  background-color: #081519;
-  background-image:
-    radial-gradient(ellipse at 18% 8%, rgba(42, 126, 118, .2), transparent 38%),
-    radial-gradient(ellipse at 88% 38%, rgba(44, 92, 119, .16), transparent 40%),
-    linear-gradient(rgba(137, 206, 201, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(137, 206, 201, .07) 1px, transparent 1px);
-  background-size: auto, auto, 40px 40px, 40px 40px;
-  background-position: center, center, center top, center top;
-  background-attachment: fixed;
-}
-.landing-page:not(.is-light-mode) .landing-nav,
-.landing-page:not(.is-light-mode) .landing-hero,
-.landing-page:not(.is-light-mode) .patient-window,
-.landing-page:not(.is-light-mode) .patient-caption,
-.landing-page:not(.is-light-mode) .category-card,
-.landing-page:not(.is-light-mode) .simulation-card,
-.landing-page:not(.is-light-mode) .chat-card,
-.landing-page:not(.is-light-mode) .feature-card,
-.landing-page:not(.is-light-mode) .cta-panel,
-.landing-page:not(.is-light-mode) .landing-footer {
-  border-color: rgba(169, 224, 218, .2);
-  background-color: rgba(17, 37, 42, .62);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .2), inset 0 1px rgba(225, 255, 249, .08);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-.landing-page:not(.is-light-mode) .patient-scene {
-  border-color: rgba(169, 224, 218, .25);
-  background-color: rgba(9, 27, 31, .82);
-  background-image: linear-gradient(rgba(140, 199, 196, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 199, 196, .1) 1px, transparent 1px);
-}
-.landing-page:not(.is-light-mode) .landing-nav { background-color: rgba(20, 54, 58, .7); }
-.landing-page:not(.is-light-mode) .category-card:hover,
-.landing-page:not(.is-light-mode) .feature-card:hover {
-  border-color: rgba(121, 226, 206, .5);
-  background-color: rgba(27, 59, 62, .78);
-  transform: translateY(-2px);
-}
-.landing-page:not(.is-light-mode) .section-title::before { opacity: .55; }
-
-/* Landing page dark palette: keep text and surfaces readable as one system. */
-.landing-page:not(.is-light-mode) {
-  --landing-ink: #f2f7f6;
-  --landing-muted: #c0d2d0;
-  --landing-subtle: #a9bfbd;
-  --landing-accent: #79e2ce;
-  --landing-border: #3b5b60;
-  color: var(--landing-ink);
-}
-.landing-page:not(.is-light-mode) .hero-lead,
-.landing-page:not(.is-light-mode) .hero-support,
-.landing-page:not(.is-light-mode) .section-title p,
-.landing-page:not(.is-light-mode) .simulation-description,
-.landing-page:not(.is-light-mode) .cta-panel p,
-.landing-page:not(.is-light-mode) .feature-card p,
-.landing-page:not(.is-light-mode) .landing-footer p,
-.landing-page:not(.is-light-mode) .landing-footer small,
-.landing-page:not(.is-light-mode) .landing-footer > nav a { color: var(--landing-muted); }
-.landing-page:not(.is-light-mode) .patient-caption-copy,
-.landing-page:not(.is-light-mode) .patient-caption-copy strong,
-.landing-page:not(.is-light-mode) .chat-patient-heading,
-.landing-page:not(.is-light-mode) .category-card,
-.landing-page:not(.is-light-mode) .feature-card h3,
-.landing-page:not(.is-light-mode) .landing-footer .ml-brand,
-.landing-page:not(.is-light-mode) .landing-footer b { color: var(--landing-ink); }
-.landing-page:not(.is-light-mode) .eyebrow,
-.landing-page:not(.is-light-mode) .eyebrow.mint,
-.landing-page:not(.is-light-mode) .simulation-kicker,
-.landing-page:not(.is-light-mode) .simulation-learning { color: #a6f1df; }
-.landing-page:not(.is-light-mode) .simulation-kicker,
-.landing-page:not(.is-light-mode) .simulation-learning { background-color: #173b3d; }
-.landing-page:not(.is-light-mode) .chat-body small { color: #b5c9c7; }
-.landing-page:not(.is-light-mode) .landing-footer > nav a:hover { color: var(--landing-accent); }
-.landing-page:not(.is-light-mode) :is(a, button):focus-visible { outline-color: #a6f1df; }
-
-/* Remove decorative page and section patterns in landing page dark mode. */
-.landing-shell:has(.landing-page:not(.is-light-mode)) {
-  background-color: #0d1a1e;
-  background-image: none;
-}
-.landing-page:not(.is-light-mode) .features-section::before {
-  content: none;
-  background: none;
-}
-
-/* Landing page dark palette: keep text and surfaces readable as one system. */
-.landing-page:not(.is-light-mode) {
-  --landing-ink: #f2f7f6;
-  --landing-muted: #c0d2d0;
-  --landing-subtle: #a9bfbd;
-  --landing-accent: #79e2ce;
-  --landing-border: #3b5b60;
-  color: var(--landing-ink);
-}
-.landing-page:not(.is-light-mode) .hero-lead,
-.landing-page:not(.is-light-mode) .hero-support,
-.landing-page:not(.is-light-mode) .section-title p,
-.landing-page:not(.is-light-mode) .simulation-description,
-.landing-page:not(.is-light-mode) .cta-panel p,
-.landing-page:not(.is-light-mode) .feature-card p,
-.landing-page:not(.is-light-mode) .landing-footer p,
-.landing-page:not(.is-light-mode) .landing-footer small,
-.landing-page:not(.is-light-mode) .landing-footer > nav a { color: var(--landing-muted); }
-.landing-page:not(.is-light-mode) .patient-caption-copy,
-.landing-page:not(.is-light-mode) .patient-caption-copy strong,
-.landing-page:not(.is-light-mode) .chat-patient-heading,
-.landing-page:not(.is-light-mode) .category-card,
-.landing-page:not(.is-light-mode) .feature-card h3,
-.landing-page:not(.is-light-mode) .landing-footer .ml-brand,
-.landing-page:not(.is-light-mode) .landing-footer b { color: var(--landing-ink); }
-.landing-page:not(.is-light-mode) .eyebrow,
-.landing-page:not(.is-light-mode) .eyebrow.mint { color: #a6f1df; }
-.landing-page:not(.is-light-mode) .simulation-kicker,
-.landing-page:not(.is-light-mode) .simulation-learning,
-.landing-page:not(.is-light-mode) .category-number,
-.landing-page:not(.is-light-mode) .feature-number { color: #a6f1df; }
-.landing-page:not(.is-light-mode) .simulation-kicker,
-.landing-page:not(.is-light-mode) .simulation-learning { background-color: #173b3d; }
-.landing-page:not(.is-light-mode) .chat-body small { color: #b5c9c7; }
-.landing-page:not(.is-light-mode) .landing-footer > nav a:hover { color: var(--landing-accent); }
-.landing-page:not(.is-light-mode) :is(a, button):focus-visible { outline-color: #a6f1df; }
 
 /* Refined call to action and footer */
 .cta-panel {
@@ -2734,110 +2324,3 @@ body, button, input, select, textarea {
 
 
 
-/* Improve simulation text contrast in landing page dark mode. */
-.landing-page:not(.is-light-mode) .simulation-intro .simulation-kicker {
-  color: #b7f5e6;
-  background: #173b3d;
-}
-.landing-page:not(.is-light-mode) .simulation-intro .simulation-description {
-  color: #d0dddc;
-}
-.landing-page:not(.is-light-mode) .simulation-intro .simulation-learning {
-  color: #b7f5e6;
-  background: #173b3d;
-}
-
-/* Final dark grid layer: consistent small cells plus larger alignment guides. */
-.landing-shell:has(.landing-page:not(.is-light-mode)) {
-  background-color: #081519;
-  background-image:
-    radial-gradient(circle, rgba(129, 232, 216, .34) 1px, transparent 1.8px),
-    linear-gradient(rgba(116, 196, 190, .15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(116, 196, 190, .15) 1px, transparent 1px),
-    linear-gradient(rgba(116, 196, 190, .13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(116, 196, 190, .13) 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 0%, rgba(35, 114, 108, .2), transparent 58%),
-    radial-gradient(ellipse at 12% 62%, rgba(37, 116, 114, .12), transparent 28%),
-    radial-gradient(ellipse at 88% 78%, rgba(39, 94, 125, .11), transparent 30%);
-  background-size: 48px 48px, 48px 48px, 48px 48px, 240px 240px, 240px 240px, auto, auto, auto;
-  background-position: center top;
-  background-attachment: fixed;
-}
-
-@keyframes landing-grid-glow {
-  0%, 100% { background-color: #081519; }
-  50% { background-color: #0b1c20; }
-}
-.landing-shell:has(.landing-page:not(.is-light-mode)) {
-  animation: landing-grid-glow 8s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .landing-shell:has(.landing-page:not(.is-light-mode)) { animation: none; }
-}
-
-/* Dark landing UI: align spacing, surfaces, and content hierarchy. */
-.landing-page:not(.is-light-mode) {
-  --landing-border: rgba(143, 205, 198, .22);
-  --landing-panel: rgba(13, 31, 37, .84);
-  --landing-card: rgba(20, 43, 50, .88);
-  --landing-glass-edge: rgba(180, 235, 226, .16);
-}
-.landing-page:not(.is-light-mode) .landing-nav,
-.landing-page:not(.is-light-mode) .landing-hero,
-.landing-page:not(.is-light-mode) .patient-window,
-.landing-page:not(.is-light-mode) .simulation-card,
-.landing-page:not(.is-light-mode) .cta-panel,
-.landing-page:not(.is-light-mode) .landing-footer {
-  border: 1px solid var(--landing-glass-edge);
-  background-color: var(--landing-panel);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  backdrop-filter: blur(18px) saturate(125%);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .2), inset 0 1px rgba(230, 255, 250, .055);
-}
-.landing-page:not(.is-light-mode) .landing-nav {
-  min-height: 68px;
-  border-radius: 18px;
-}
-.landing-page:not(.is-light-mode) .landing-hero {
-  min-height: 500px;
-  margin-top: 26px;
-  border-radius: 28px;
-  background-image: radial-gradient(ellipse at 80% 5%, rgba(49, 150, 132, .12), transparent 42%);
-}
-.landing-page:not(.is-light-mode) .category-section,
-.landing-page:not(.is-light-mode) .features-section { padding-inline: clamp(8px, 2.2vw, 28px); }
-.landing-page:not(.is-light-mode) .category-section .section-title::before,
-.landing-page:not(.is-light-mode) .features-section .section-title::before { opacity: .48; }
-.landing-page:not(.is-light-mode) .category-row,
-.landing-page:not(.is-light-mode) .feature-grid { gap: 16px; }
-.landing-page:not(.is-light-mode) .category-card,
-.landing-page:not(.is-light-mode) .feature-card,
-.landing-page:not(.is-light-mode) .chat-card,
-.landing-page:not(.is-light-mode) .patient-caption {
-  border: 1px solid var(--landing-glass-edge);
-  border-radius: 16px;
-  background: var(--landing-card);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, .16), inset 0 1px rgba(230, 255, 250, .04);
-}
-.landing-page:not(.is-light-mode) .category-card { min-height: 112px; padding: 16px; }
-.landing-page:not(.is-light-mode) .feature-card { min-height: 170px; padding: 21px 22px; }
-.landing-page:not(.is-light-mode) .feature-card h3 { line-height: 1.2; }
-.landing-page:not(.is-light-mode) .feature-card p { line-height: 1.38; }
-.landing-page:not(.is-light-mode) .simulation-card { margin-inline: 0; padding: clamp(20px, 3vw, 34px); border-radius: 24px; }
-.landing-page:not(.is-light-mode) .chat-card { overflow: hidden; }
-.landing-page:not(.is-light-mode) .cta-panel { margin-inline: 0; border-radius: 22px; }
-.landing-page:not(.is-light-mode) .landing-footer { border-radius: 24px; }
-.landing-page:not(.is-light-mode) .landing-links a,
-.landing-page:not(.is-light-mode) .landing-account > a:not(.landing-vector-link) {
-  border-color: rgba(143, 205, 198, .23);
-  background: rgba(23, 48, 54, .82);
-}
-.landing-page:not(.is-light-mode) .landing-account .nav-register {
-  border-color: var(--landing-accent);
-  background: var(--landing-accent);
-}
-.landing-page:not(.is-light-mode) :is(a, button):focus-visible { outline-offset: 4px; }
-@media (max-width: 760px) {
-  .landing-page:not(.is-light-mode) .landing-hero { min-height: 0; padding: 30px 24px; }
-  .landing-page:not(.is-light-mode) .simulation-card { margin-top: 26px; }
-}
