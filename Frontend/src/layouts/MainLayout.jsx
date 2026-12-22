@@ -1,0 +1,14 @@
+import { Outlet, useLocation } from 'react-router-dom';
+import Navbar from '../components/Navbar.jsx';
+
+export default function MainLayout() {
+  const pathname = useLocation().pathname;
+  const isLanding = pathname === '/';
+  const isScenario = pathname.startsWith('/simulation/');
+  return <main className={isLanding ? 'landing-shell' : isScenario ? 'scenario-shell' : 'relative min-h-screen overflow-hidden bg-[#f7f8f5] text-slate-800'}>
+    {!isLanding && !isScenario && <div aria-hidden="true" className="pointer-events-none fixed inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(#b8c9c2 1px, transparent 1px), linear-gradient(90deg, #b8c9c2 1px, transparent 1px)', backgroundSize: '40px 40px' }} />}
+    {!isLanding && !isScenario && <Navbar />}
+    <Outlet />
+    {!isLanding && !isScenario && <footer className="relative z-10 border-t border-slate-200/70 px-8 py-6 text-center text-xs text-slate-400">MEDICINA LUDUS © 2026 · Interactive Nursing Education</footer>}
+  </main>;
+}

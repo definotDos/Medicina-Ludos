@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- Transparent background; the complete syringe leans to the right. -->
+  <g transform="translate(-8 -8) scale(1.25) rotate(22 32 32)">
+    <!-- Plunger stem and thumb rest -->
+    <path fill="#101b1d" d="M27 4h10v4h-2v9h-6V8h-2zM19 17h26v5h-4v3H23v-3h-4z"/>
+    <path fill="#d8ece8" d="M30 8h4v9h-4zM23 19h18v1H23z"/>
+    <!-- Barrel, medicine, and graduations -->
+    <path fill="#101b1d" d="M23 25h18v3h3v23h-3v3H23v-3h-3V28h3z"/>
+    <path fill="#7de5d3" d="M26 29h12v18H26z"/>
+    <path fill="#11c9af" d="M28 30h8v15h-8z"/>
+    <path fill="#ffffff" d="M23 31h2v3h-2zM23 38h2v3h-2z"/>
+    <path fill="#ef4136" d="M30 33h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/>
+    <!-- Needle hub and needle -->
+    <path fill="#101b1d" d="M28 54h8v3h-2v16h-4V57h-2z"/>
+    <path fill="#d8ece8" d="M31 57h2v14h-2z"/>
+    <path fill="#a9bdc0" d="M31 71h2l-2 4z"/>
+  </g>
+</svg>
