@@ -1,18 +1,4 @@
-/* =====================================================================
-   Landing page - shared layout (light + dark)
-   ---------------------------------------------------------------------
-   Layout rules that both themes share, so dark mode keeps exactly the
-   light-mode layout. Light colors live in index.css; dark colors live
-   in landing-dark.css and only change colors, never layout.
 
-   1. Tokens
-   2. Category cards   - number badge on top, name at the bottom
-   3. Simulation       - monospace kicker, avatar beside the message
-   4. Feature cards    - number badge + navy dash
-   5. Footer           - copyright under the brand blurb
-   ===================================================================== */
-
-/* 1. Tokens ----------------------------------------------------------- */
 .landing-page:is(.is-light-mode, .is-dark-mode) {
   --ml-navy: #11162d;
   --ml-ink: #171b35;
@@ -20,7 +6,7 @@
   --ml-card-border: #294e60;
 }
 
-/* 2. Category cards --------------------------------------------------- */
+/* Category cards*/
 .landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-card {
   border-color: var(--ml-card-border);
   background: var(--ml-mint-card);
@@ -33,7 +19,7 @@
 }
 .landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-card b { white-space: normal; }
 
-/* 3. Simulation ------------------------------------------------------- */
+/* Simulation   */
 .landing-page:is(.is-light-mode, .is-dark-mode) .simulation-intro .simulation-kicker {
   font-family: 'Courier New', 'Lucida Console', monospace;
   font-weight: 700;
@@ -64,7 +50,7 @@
   margin-top: 16px;
 }
 
-/* 4. Feature cards ---------------------------------------------------- */
+/*  Feature cards  */
 .landing-page:is(.is-light-mode, .is-dark-mode) .feature-card-top {
   display: flex;
   width: 100%;
@@ -84,7 +70,7 @@
   color: #f7fbff;
 }
 
-/* 5. Footer ----------------------------------------------------------- */
+/* Footer   */
 @media (min-width: 761px) {
   .landing-page:is(.is-light-mode, .is-dark-mode) .landing-footer .footer-copyright {
     grid-column: 1;

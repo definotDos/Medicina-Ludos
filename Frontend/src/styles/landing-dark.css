@@ -1,23 +1,4 @@
-/* =====================================================================
-   Landing page - Dark theme
-   ---------------------------------------------------------------------
-   A dark version of the mint light theme. It uses the same layout
-   (see landing-layout.css) and changes COLORS ONLY: no sizes, spacing,
-   order or display values, so both themes line up exactly.
 
-   Every rule is scoped to `.landing-page.is-dark-mode`.
-
-   1. Palette tokens
-   2. Page + navigation
-   3. Shared pieces    - eyebrows, buttons, section titles
-   4. Hero + live scenario
-   5. Categories
-   6. Simulation
-   7. Learning features
-   8. Call to action + footer
-   ===================================================================== */
-
-/* 1. Palette tokens --------------------------------------------------- */
 .landing-page.is-dark-mode {
   /* Surfaces, from the page background up to raised cards */
   --dk-page: #0a1519;
@@ -51,12 +32,7 @@
   color: var(--dk-ink);
 }
 
-/* 2. Page + navigation ------------------------------------------------ */
-/* Grid background: three fixed layers behind the content.
-     shell     - dark base + vignette
-     ::before  - mint grid (minor 32px / major 160px), slowly drifting,
-                 faded out toward the edges
-     ::after   - soft glows that breathe + a monitor-style scan line   */
+
 .landing-shell:has(.landing-page.is-dark-mode) {
   --grid-minor: 32px;
   --grid-major: 160px;
@@ -183,7 +159,7 @@
   outline-offset: 3px;
 }
 
-/* 3. Shared pieces ---------------------------------------------------- */
+/* 3. Shared pieces */
 .landing-page.is-dark-mode .eyebrow {
   background: var(--dk-surface-3);
   color: var(--dk-accent-soft);
@@ -233,7 +209,7 @@
     #2f5a5f 100%);
 }
 
-/* 4. Hero + live scenario --------------------------------------------- */
+/* 4. Hero + live scenario  */
 .landing-page.is-dark-mode .landing-hero {
   border-color: var(--dk-border);
   background:
@@ -279,7 +255,7 @@
 .landing-page.is-dark-mode .patient-caption-copy strong { color: var(--dk-ink); }
 .landing-page.is-dark-mode .plus-mark { background: var(--dk-accent-bg); color: var(--dk-accent); }
 
-/* 5. Categories ------------------------------------------------------- */
+/* 5. Categories  */
 /* Let the grid show through instead of a hard-edged band. */
 .landing-page.is-dark-mode .category-section::before {
   border-color: transparent;
@@ -305,7 +281,7 @@
   color: var(--dk-on-accent);
 }
 
-/* 6. Simulation ------------------------------------------------------- */
+/* 6. Simulation */
 .landing-page.is-dark-mode .simulation-card {
   border-color: var(--dk-border);
   background: var(--dk-surface);
@@ -349,7 +325,7 @@
 }
 .landing-page.is-dark-mode .chat-assess-link:hover { filter: brightness(1.08); }
 
-/* 7. Learning features ------------------------------------------------ */
+/* 7. Learning features*/
 .landing-page.is-dark-mode .features-section::before {
   background-image:
     radial-gradient(circle, rgba(90, 220, 196, .1) 0 2px, transparent 2.8px),
@@ -370,7 +346,7 @@
 }
 .landing-page.is-dark-mode .feature-card-top::after { background: var(--dk-accent); }
 
-/* 8. Call to action + footer ------------------------------------------ */
+/* 8. Call to action + footer  */
 .landing-page.is-dark-mode .cta-panel,
 .landing-page.is-dark-mode .landing-footer {
   border-color: var(--dk-border);
