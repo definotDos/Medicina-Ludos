@@ -5,6 +5,8 @@ export default function MainLayout() {
   const pathname = useLocation().pathname;
   const isLanding = pathname === '/';
   const isScenario = pathname.startsWith('/simulation/');
+  const isLogin = pathname === '/login';
+  if (isLogin) return <main className="login-shell"><Outlet /></main>;
   return <main className={isLanding ? 'landing-shell' : isScenario ? 'scenario-shell' : 'relative min-h-screen overflow-hidden bg-[#f7f8f5] text-slate-800'}>
     {!isLanding && !isScenario && <div aria-hidden="true" className="pointer-events-none fixed inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(#b8c9c2 1px, transparent 1px), linear-gradient(90deg, #b8c9c2 1px, transparent 1px)', backgroundSize: '40px 40px' }} />}
     {!isLanding && !isScenario && <Navbar />}

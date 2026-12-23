@@ -20,17 +20,10 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  cursor: url('/assets/icons/Icon%20For%20Mouse.svg') 12 12, auto;
 }
 a { text-decoration: none; }
 
-button,
-a,
-input[type='button'],
-input[type='submit'],
-[role='button'] {
-  cursor: url('/assets/icons/Icon%20For%20Mouse.svg') 12 12, pointer;
-}
+/* Cursor styles live in src/styles/cursor.css */
 
 .landing-shell {
   min-height: 100vh;
@@ -2322,5 +2315,39 @@ body, button, input, select, textarea {
     #316d68 100%);
 }
 
+/* Pixel arrow (components/PixelArrow.jsx) used on landing page buttons */
+.pixel-arrow { display: block; flex: 0 0 auto; shape-rendering: crispEdges; }
+.landing-pixel-arrow { width: 32px; height: 13px; }
 
+/* Back to top: floating pixel button on the landing page */
+.back-to-top {
+  position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  width: 76px; height: 76px; padding: 0 0 3px;
+  border: 2px solid #078c8b; border-radius: 0; background: #102a43; color: #f5fbff;
+  box-shadow: inset 0 -5px 0 #3da99f, inset 0 3px 0 rgba(255, 255, 255, .14);
+  clip-path: polygon(
+    0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+  opacity: 0; pointer-events: none; transform: translateY(12px);
+  transition: opacity .2s steps(3), transform .2s steps(3), background .1s steps(2);
+}
+.back-to-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-to-top.is-visible:hover { background: #183b55; transform: translateY(-3px); }
+.back-to-top.is-visible:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 #3da99f; }
+.back-to-top:focus-visible { outline: 2px dashed #5adcc4; outline-offset: -7px; }
+/* Pixel arrow turned to point up */
+.back-to-top-arrow { width: 62px; height: 25px; transform: rotate(-90deg); }
 
+.landing-page.is-dark-mode .back-to-top {
+  border-color: #1d7a6e; background: #5adcc4; color: #062421;
+  box-shadow: inset 0 -5px 0 #1d7a6e, inset 0 3px 0 rgba(255, 255, 255, .25);
+}
+.landing-page.is-dark-mode .back-to-top.is-visible:hover { background: #7de6d3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top { transition: none; }
+}

@@ -1,11 +1,17 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-
-import { ArrowRight } from 'lucide-react';
+import PixelArrow from '../components/PixelArrow.jsx';
+import CategoryIcon from '../components/CategoryIcon.jsx';
 
 const THEME_KEY = 'ml-landing-theme';
 
-const categories = ['Pharmacology', 'Med-Surg', 'Emergency / Trauma', 'Pediatric', 'Perioperative'];
+const categories = [
+  { name: 'Pharmacology', icon: 'pharmacology' },
+  { name: 'Med-Surg', icon: 'medsurg' },
+  { name: 'Emergency / Trauma', icon: 'emergency' },
+  { name: 'Pediatric', icon: 'pediatric' },
+  { name: 'Perioperative', icon: 'perioperative' },
+];
 
 const learningFeatures = [
   {
@@ -81,7 +87,7 @@ function HeroSection() {
         <p className="hero-lead">Practice virtually to prepare for real-life care.</p>
         <p className="hero-support">Practice in a safe virtual environment. Learn from every decision.</p>
         <div className="hero-actions">
-          <Link className="solid-button" to="/scenarios">Get started <ArrowRight size={15} /></Link>
+          <Link className="solid-button pixel-button" to="/scenarios">Get started <PixelArrow className="landing-pixel-arrow" /></Link>
         </div>
       </div>
 
@@ -121,12 +127,15 @@ function CategoriesSection() {
         <p>Explore the nursing areas covered by Medicina Ludus.</p>
       </div>
       <div className="category-row">
-        {categories.map((name, index) => (
+        {categories.map(({ name, icon }, index) => (
           <div key={name} className="category-card">
             <span className="category-card-top" aria-hidden="true">
               <span className="category-number">{String(index + 1).padStart(2, '0')}</span>
+              <span className="category-icon"><CategoryIcon name={icon} /></span>
             </span>
-            <b>{name}</b>
+            <span className="category-card-body">
+              <b>{name}</b>
+            </span>
           </div>
         ))}
       </div>
@@ -158,7 +167,7 @@ function SimulationSection() {
               </div>
             </div>
             <div className="bubble patient-full-message">“I feel a little dizzy after my medication.”</div>
-            <Link to="/scenarios" className="chat-assess-link">Assess the patient <ArrowRight size={15} /></Link>
+            <Link to="/scenarios" className="chat-assess-link pixel-button">Assess the patient <PixelArrow className="landing-pixel-arrow" /></Link>
           </div>
         </div>
       </div>
@@ -186,6 +195,36 @@ function FeaturesSection() {
         ))}
       </div>
     </section>
+  );
+}
+
+/* Floating button that appears after scrolling and returns to the top of the page. */
+function BackToTop() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsVisible(window.scrollY > 480);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  function scrollToTop() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  return (
+    <button
+      type="button"
+      className={`back-to-top${isVisible ? ' is-visible' : ''}`}
+      onClick={scrollToTop}
+      aria-label="Back to top"
+      title="Back to top"
+      tabIndex={isVisible ? 0 : -1}
+    >
+      <PixelArrow className="back-to-top-arrow" />
+    </button>
   );
 }
 
@@ -233,10 +272,11 @@ export default function LandingPage() {
             <h2 id="cta-title">Ready to test your clinical thinking?</h2>
             <p>Start exploring nursing scenarios and learn from every decision.</p>
           </div>
-          <Link className="solid-button" to="/scenarios">Get started <ArrowRight size={15} /></Link>
+          <Link className="solid-button pixel-button" to="/scenarios">Get started <PixelArrow className="landing-pixel-arrow" /></Link>
         </section>
       </main>
       <LandingFooter />
+      <BackToTop />
     </div>
   );
 }

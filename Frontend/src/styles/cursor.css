@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Syringe cursor + injection burst
+   - Cursor images + slant: scripts/build-cursors.mjs  (npm run cursors)
+     -> public/assets/cursor/*.svg and cursor-vars.css (images + hotspots)
+   - Click burst:   src/components/cursor/CursorFX.jsx
+   - Settings:      src/components/cursor/cursorConfig.js
+   ========================================================================== */
+
+/* ---- 1. Cursor states (hotspot = needle tip) --------------------------- */
+@import './cursor-vars.css';
+
+body {
+  cursor: var(--cursor-idle), auto;
+}
+
+a,
+button,
+summary,
+select,
+label[for],
+[role='button'],
+input[type='button'],
+input[type='submit'],
+input[type='checkbox'],
+input[type='radio'] {
+  cursor: var(--cursor-hover), pointer;
+}
+
+/* While the mouse button is held (class set by CursorFX) */
+html.is-cursor-pressing,
+html.is-cursor-pressing * {
+  cursor: var(--cursor-press), pointer;
+}
+
+/* Text fields always keep the normal typing caret */
+input:not([type='button']):not([type='submit']):not([type='checkbox']):not([type='radio']):not([type='range']),
+textarea,
+[contenteditable='true'],
+html.is-cursor-pressing input:not([type='button']):not([type='submit']):not([type='checkbox']):not([type='radio']):not([type='range']),
+html.is-cursor-pressing textarea,
+html.is-cursor-pressing [contenteditable='true'] {
+  cursor: text;
+}
+
+/* ---- 2. Injection burst (spawned at the needle tip on click) ----------- */
+.cursor-fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cursor-fx-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Expanding pulse ring */
+.cursor-fx-ring {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #11c9af;
+  border-radius: 50%;
+  animation: cursor-fx-ring .4s steps(5, end) both;
+}
+
+/* Pixel droplets of medicine */
+.cursor-fx-drop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  background: var(--color);
+  box-shadow: 0 0 0 1px #101b1d;
+  animation: cursor-fx-drop .55s cubic-bezier(.2, .7, .4, 1) both;
+}
+
+/* Red health cross floating up from the tip */
+.cursor-fx-cross {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23101b1d' d='M3 0h3v3h3v3H6v3H3V6H0V3h3z'/%3E%3Cpath fill='%23ef4136' d='M4 1h1v3h3v1H5v3H4V5H1V4h3z'/%3E%3C/svg%3E") center / contain no-repeat;
+  image-rendering: pixelated;
+  animation: cursor-fx-cross .65s steps(7, end) both;
+}
+
+@keyframes cursor-fx-ring {
+  from { transform: scale(.2); opacity: 1; }
+  to   { transform: scale(1.6); opacity: 0; }
+}
+@keyframes cursor-fx-drop {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  60%  { transform: translate(calc(var(--dx) * .85), calc(var(--dy) * .85)) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 14px)) scale(.4); opacity: 0; }
+}
+@keyframes cursor-fx-cross {
+  0%   { transform: translateY(0) scale(.4); opacity: 0; }
+  20%  { transform: translateY(-8px) scale(1.15); opacity: 1; }
+  70%  { opacity: 1; }
+  100% { transform: translateY(-28px) scale(1); opacity: 0; }
+}

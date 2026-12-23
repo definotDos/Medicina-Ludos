@@ -6,10 +6,12 @@ import Dashboard from './pages/Dashboard.jsx';
 import ScenarioSelection from './pages/ScenarioSelection.jsx';
 import SimulationGame from './pages/SimulationGame.jsx';
 import ResultsPage from './pages/ResultsPage.jsx';
+import CursorFX from './components/cursor/CursorFX.jsx';
 
 export default function App() {
   return (
     <BrowserRouter>
+      <CursorFX />
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<LandingPage />} />

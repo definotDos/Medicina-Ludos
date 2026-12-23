@@ -6,13 +6,96 @@
   --ml-card-border: #294e60;
 }
 
-/* Category cards*/
+/* Wider row so each card grows left and right, not taller */
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-row {
+  width: min(100%, 1180px);
+  margin: 28px auto 0;
+  gap: 16px;
+}
+
+/* Category cards: static (no hover), everything left-aligned on one grid */
 .landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-card {
   border-color: var(--ml-card-border);
   background: var(--ml-mint-card);
   color: var(--ml-ink);
+  position: relative;
+  overflow: hidden;
+  min-height: 112px;
+  padding: 16px 18px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 32px 1fr;
+  justify-items: stretch;
+  row-gap: 20px;
+  transition: none;
 }
-.landing-page:is(.is-light-mode, .is-dark-mode) .category-card-top { display: flex; }
+
+/* Name and description, stacked at the bottom-left of the card */
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-card-body {
+  grid-row: 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-card-body b {
+  align-self: stretch;
+  margin: 0;
+  font: 700 17px/1.15 'Jersey 10', sans-serif;
+  text-align: left;
+  white-space: normal;
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-desc {
+  display: block;
+  margin: 0;
+  color: #4c6b72;
+  font: 400 14px/1.25 'Jersey 10', sans-serif;
+  letter-spacing: .02em;
+  text-align: left;
+}
+/* Number badge and icon tile share one height so the top row lines up */
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-card-top .category-number {
+  height: 32px;
+  min-width: 44px;
+  margin: 0;
+}
+
+/* Top row: number badge on the left, category icon on the right */
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  justify-self: stretch;
+  width: 100%;
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 1px solid var(--ml-card-border);
+  border-radius: 7px;
+  background: rgba(17, 22, 45, .06);
+  box-shadow: inset 0 -2px 0 rgba(17, 22, 45, .08), inset 0 1px 0 rgba(255, 255, 255, .6);
+  color: #0d7f78;
+}
+/* Reset the older ".category-card svg" rules in index.css that place the svg
+   in grid column 2 / row 2 (bottom-right) and force its color. */
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-icon svg {
+  display: block;
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+/* Softer second tone of the two-tone pixel icons */
+.landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-icon-accent { opacity: .38; }
 .landing-page:is(.is-light-mode, .is-dark-mode) .category-section .category-number {
   background: var(--ml-navy);
   color: #fff;
@@ -78,4 +161,54 @@
     align-self: start;
     border-top: 0;
   }
+}
+
+/*  Pixel buttons: one shared look for every landing button that carries the pixel arrow
+    (hero "Get started", "Assess the patient", CTA "Get started"). Same height, padding,
+    font, arrow size and gap so they line up as one set. */
+.landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  font: 400 18px/1 'Jersey 10', sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform .12s steps(2), box-shadow .12s steps(2), filter .12s steps(2);
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button .landing-pixel-arrow {
+  width: 32px;
+  height: 13px;
+  transition: transform .12s steps(2);
+}
+.landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button:hover { transform: translateY(-2px); }
+.landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button:hover .landing-pixel-arrow { transform: translateX(4px); }
+.landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button:active { transform: translateY(2px); }
+.landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button:focus-visible { outline: 2px dashed #5adcc4; outline-offset: 3px; }
+
+/* Light mode colors, shared by all three */
+.landing-page.is-light-mode a.pixel-button {
+  background: #102b4a;
+  color: #a5e8d2;
+  box-shadow: 0 4px 0 #177e7c, 0 7px 12px rgba(16, 43, 74, .24);
+}
+.landing-page.is-light-mode a.pixel-button:active { box-shadow: 0 1px 0 #177e7c; }
+
+/* Dark mode: same edge shadow on all three (colors come from landing-dark.css) */
+.landing-page.is-dark-mode a.pixel-button { box-shadow: 0 4px 0 var(--dk-accent-edge), 0 8px 16px rgba(0, 0, 0, .3); }
+.landing-page.is-dark-mode a.pixel-button:active { box-shadow: 0 1px 0 var(--dk-accent-edge); }
+
+@media (max-width: 480px) {
+  .landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button { min-height: 44px; padding: 0 16px; gap: 10px; font-size: 16px; }
+  .landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button .landing-pixel-arrow { width: 28px; height: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button,
+  .landing-page:is(.is-light-mode, .is-dark-mode) .pixel-button .landing-pixel-arrow { transition: none; }
 }
