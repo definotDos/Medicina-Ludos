@@ -7,6 +7,7 @@ import './styles/landing-layout.css'
 import './styles/landing-dark.css'
 import './styles/login.css'
 import './styles/login-dark-anim.css'
+import './styles/signup.css'
 import './styles/cursor.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

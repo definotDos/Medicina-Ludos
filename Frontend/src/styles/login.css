@@ -1,12 +1,10 @@
-/* ============================================================
-   Login page — matches the landing page's navy / mint system.
-   ============================================================ */
+
 
 .login-shell { min-height: 100vh; }
 /* Desktop: the login page fits the screen exactly, with no scrolling. */
 @media (min-width: 901px) {
   .login-shell { height: 100vh; height: 100dvh; overflow: hidden; }
-  .login-page { height: 100vh; height: 100dvh; min-height: 0; }
+  .login-shell .login-page { height: 100vh; height: 100dvh; min-height: 0; }
 }
 
 .login-page {

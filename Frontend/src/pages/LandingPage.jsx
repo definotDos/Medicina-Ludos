@@ -72,7 +72,7 @@ function LandingHeader({ isLightMode, onToggleTheme }) {
           <img src="/assets/icons/Vector.svg" alt="" />
         </a>
         <Link to="/login">Login</Link>
-        <Link className="nav-register" to="/login">Register</Link>
+        <Link className="nav-register" to="/signup">Register</Link>
       </div>
     </header>
   );

@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Syringe cursor + injection burst
-   - Cursor images + slant: scripts/build-cursors.mjs  (npm run cursors)
-     -> public/assets/cursor/*.svg and cursor-vars.css (images + hotspots)
-   - Click burst:   src/components/cursor/CursorFX.jsx
-   - Settings:      src/components/cursor/cursorConfig.js
-   ========================================================================== */
+
 
 /* ---- 1. Cursor states (hotspot = needle tip) --------------------------- */
 @import './cursor-vars.css';

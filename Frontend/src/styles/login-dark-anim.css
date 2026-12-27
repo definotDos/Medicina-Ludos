@@ -1,10 +1,3 @@
-/* ============================================================
-   Login page — dark mode animated background.
-   Same animation as the landing page's dark mode
-   (see landing-dark.css: grid drift, scan line, glow pulse).
-   It is layered on top of the login page's own background;
-   the dots, blobs, crosses and stethoscope are unchanged.
-   ============================================================ */
 
 .login-page.is-dark-mode {
   --grid-minor: 32px;

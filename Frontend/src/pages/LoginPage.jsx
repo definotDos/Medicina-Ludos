@@ -1,13 +1,9 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import {
-  CircleAlert, Eye, EyeOff, GraduationCap,
-  LockKeyhole, Mail, Stethoscope,
-} from 'lucide-react';
+import { GraduationCap, Mail, Stethoscope } from 'lucide-react';
 import PixelArrow from '../components/PixelArrow.jsx';
-
-const THEME_KEY = 'ml-landing-theme';
-const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
+import { AuthBackdrop, Brand, Field, PasswordField } from '../components/auth/AuthShared.jsx';
+import { EMAIL_PATTERN, useAuthTheme } from '../components/auth/authUtils.js';
 
 const ROLES = [
   {
@@ -30,35 +26,6 @@ function validate({ email, password }) {
   else if (!EMAIL_PATTERN.test(email.trim())) errors.email = 'Enter a valid email address.';
   if (!password) errors.password = 'Password is required.';
   return errors;
-}
-
-function Brand() {
-  return (
-    <Link to="/" className="login-brand" aria-label="Medicina Ludus home">
-      <img src="/assets/characters/LOGO.svg" alt="" />
-      <span>MEDICINA<br />LUDUS</span>
-    </Link>
-  );
-}
-
-/* Decorative crosses, blobs and a stethoscope outline behind the page. */
-function LoginBackdrop() {
-  return (
-    <div className="login-backdrop" aria-hidden="true">
-      <span className="login-blob login-blob-tr" />
-      <span className="login-blob login-blob-bl" />
-      <span className="login-cross login-cross-lg" />
-      <span className="login-cross login-cross-sm" />
-      <span className="login-cross login-cross-right" />
-      <span className="login-cross login-cross-bottom" />
-      <svg className="login-stethoscope" viewBox="0 0 220 260" fill="none">
-        <path d="M40 10v60a50 50 0 0 0 100 0V10" />
-        <path d="M90 120v40a55 55 0 0 0 110 0v-30" />
-        <circle cx="200" cy="112" r="18" />
-        <circle cx="200" cy="112" r="7" />
-      </svg>
-    </div>
-  );
 }
 
 function RolePicker({ value, onChange }) {
@@ -86,35 +53,16 @@ function RolePicker({ value, onChange }) {
   );
 }
 
-function Field({ id, label, icon: Icon, error, children, action }) {
-  return (
-    <div className={`login-field${error ? ' has-error' : ''}`}>
-      <div className="login-field-label">
-        <label htmlFor={id}>{label}</label>
-        {action}
-      </div>
-      <div className="login-input">
-        <Icon className="login-input-icon" size={20} aria-hidden="true" />
-        {children}
-      </div>
-      {error && (
-        <p className="login-field-error" id={`${id}-error`}>
-          <CircleAlert size={14} aria-hidden="true" /> {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
 export default function LoginPage() {
   const navigate = useNavigate();
-  const [isLightMode] = useState(() => localStorage.getItem(THEME_KEY) === 'light');
-  const [role, setRole] = useState('student');
-  const [values, setValues] = useState({ email: '', password: '' });
+  const themeClass = useAuthTheme();
+  // Coming from Sign Up: pre-fill the email and role that were just registered.
+  const prefill = useLocation().state ?? {};
+  const [role, setRole] = useState(prefill.role === 'validator' ? 'validator' : 'student');
+  const [values, setValues] = useState({ email: prefill.email ?? '', password: '' });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [remember, setRemember] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   const roleLabel = ROLES.find((r) => r.id === role).label;
 
@@ -143,8 +91,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className={`login-page ${isLightMode ? 'is-light-mode' : 'is-dark-mode'}`}>
-      <LoginBackdrop />
+    <div className={`login-page ${themeClass}`}>
+      <AuthBackdrop />
       <Brand />
 
       <div className="login-layout">
@@ -186,33 +134,13 @@ export default function LoginPage() {
                 />
               </Field>
 
-              <Field
+              <PasswordField
                 id="login-password"
-                label="Password"
-                icon={LockKeyhole}
+                value={values.password}
+                onChange={(v) => updateField('password', v)}
                 error={errors.password}
                 action={<button type="button" className="login-link">Forgot password?</button>}
-              >
-                <input
-                  id="login-password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                  value={values.password}
-                  onChange={(e) => updateField('password', e.target.value)}
-                  aria-invalid={Boolean(errors.password)}
-                  aria-describedby={errors.password ? 'login-password-error' : undefined}
-                />
-                <button
-                  type="button"
-                  className="login-eye"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  aria-pressed={showPassword}
-                >
-                  {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
-                </button>
-              </Field>
+              />
 
               <label className="login-remember">
                 <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
@@ -221,7 +149,6 @@ export default function LoginPage() {
             </fieldset>
 
             <button type="submit" className="login-submit">
-              {}
               <svg className="login-icon" viewBox="0 0 23 36" aria-hidden="true">
                 <rect x="20" y="4" width="3" height="29" />
                 <rect width="9.47368" height="35.5933" />
@@ -235,9 +162,9 @@ export default function LoginPage() {
           <footer className="login-card-footer">
             <p className="login-register">
               <span>New to Medicina Ludus?</span>
-              <button type="button" className="login-link">Register as Student</button>
+              <Link to="/signup?role=student" className="login-link">Register as Student</Link>
               <span className="login-register-sep" aria-hidden="true">·</span>
-              <button type="button" className="login-link">Apply as Clinical Validator</button>
+              <Link to="/signup?role=validator" className="login-link">Apply as Clinical Validator</Link>
             </p>
           </footer>
         </section>

@@ -1,13 +1,10 @@
-/* Builds the syringe cursor images and their hotspots.
-   Run:  npm run cursors
-   Writes: public/assets/cursor/syringe*.svg  and  src/styles/cursor-vars.css
-   Change ANGLE or the sizes below, re-run, and everything stays in sync. */
+
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// ---- Settings -------------------------------------------------------------
+
 const ANGLE = -30; // degrees the needle leans left of straight up (0 = vertical)
 const STATES = {
   idle: { file: 'syringe.svg', scale: 0.62, pressed: false },
@@ -15,7 +12,7 @@ const STATES = {
   press: { file: 'syringe-press.svg', scale: 0.72, pressed: true },
 };
 
-// ---- Artwork (from public/assets/icons/Icon For Mouse.svg) ----------------
+// Artwork (from public/assets/icons/Icon For Mouse.svg) 
 // Drawn needle-down; the flip below turns it needle-up.
 const TIP = [31, 75]; // needle point in artwork units
 const ART_BOX = [19, 4, 45, 75]; // minX, minY, maxX, maxY of the artwork
@@ -38,7 +35,7 @@ const artwork = (pressed) => `
     <path fill="#d8ece8" d="M31 57h2v14h-2z"/>
     <path fill="#a9bdc0" d="M31 71h2l-2 4z"/>`;
 
-// ---- Geometry -------------------------------------------------------------
+//  Geometry
 const FLIP_Y = ART_BOX[1] + ART_BOX[3]; // mirror vertically: y -> FLIP_Y - y
 const flip = ([x, y]) => [x, FLIP_Y - y];
 const tip = flip(TIP);
@@ -59,7 +56,7 @@ const viewW = maxX - minX;
 const viewH = maxY - minY;
 const round = (n) => Math.round(n * 100) / 100;
 
-// ---- Output ---------------------------------------------------------------
+//  Output
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cursorDir = resolve(root, 'public/assets/cursor');
 mkdirSync(cursorDir, { recursive: true });
