@@ -43,29 +43,6 @@
 .signup-grid .login-field { align-content: start; }
 .signup-grid .login-field-label label { line-height: 1.1; }
 
-/* ---------- Select fields (same look as the text inputs) ---------- */
-.login-input select {
-  width: 100%; min-height: clamp(42px, 6vh, 50px); padding: 8px 40px 8px 46px;
-  border: 2px solid var(--lg-field-border); border-radius: 12px;
-  background: var(--lg-field); color: var(--lg-ink);
-  font-size: 19px; line-height: 1.2; letter-spacing: .03em;
-  outline: 3px solid transparent; outline-offset: 0;
-  appearance: none; -webkit-appearance: none;
-  text-overflow: ellipsis;
-  transition: border-color .12s, box-shadow .12s;
-}
-.login-input select.is-placeholder { color: color-mix(in srgb, var(--lg-ink-2) 60%, transparent); }
-.login-input select:focus { border-color: var(--lg-accent); outline-color: rgba(32, 187, 168, .22); }
-.login-input select option { background: var(--lg-field); color: var(--lg-ink); }
-.login-field.has-error .login-input select { border-color: #d46a6a; }
-.login-field.has-error .login-input select:focus { outline-color: rgba(212, 106, 106, .22); }
-
-.signup-select-chevron {
-  position: absolute; right: 14px; color: var(--lg-ink-2); pointer-events: none;
-  transition: color .12s, transform .12s steps(2);
-}
-.login-input:focus-within .signup-select-chevron { color: var(--lg-teal); transform: translateY(1px); }
-
 /* ---------- Password strength ---------- */
 .signup-strength { display: flex; align-items: center; gap: 10px; margin-top: -2px; }
 .signup-strength-bars { display: grid; grid-template-columns: repeat(4, 34px); gap: 4px; }

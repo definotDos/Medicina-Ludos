@@ -1,11 +1,14 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { BadgeCheck, BriefcaseMedical, ChevronDown, CircleCheckBig, GraduationCap,
-  IdCard, Mail, ShieldCheck, Stethoscope, UserRound,
-} 
+import { BadgeCheck, BriefcaseMedical, CircleCheckBig, GraduationCap,
+  Hourglass, IdCard, Mail, ShieldCheck, Stethoscope, UserRound,
+}
 from 'lucide-react';
 import PixelArrow from '../components/PixelArrow.jsx';
 import { AuthBackdrop, Brand, Field, FieldError, PasswordField } from '../components/auth/AuthShared.jsx';
+import SelectField from '../components/auth/SelectField.jsx';
+import TwoFactorModal from '../components/auth/TwoFactorModal.jsx';
+import ValidatorPendingModal from '../components/auth/ValidatorPendingModal.jsx';
 import { EMAIL_PATTERN, useAuthTheme } from '../components/auth/authUtils.js';
 
 /* ---------- Static data ---------- */
@@ -124,25 +127,6 @@ function RoleTabs({ value, onChange }) {
       </div>
       <p className="login-role-hint" aria-live="polite">{active.description}</p>
     </div>
-  );
-}
-
-function SelectField({ id, label, icon, value, onChange, options, placeholder, error, className }) {
-  return (
-    <Field id={id} label={label} icon={icon} error={error} className={className}>
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={value ? '' : 'is-placeholder'}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
-      >
-        <option value="" disabled>{placeholder}</option>
-        {options.map((option) => <option key={option} value={option}>{option}</option>)}
-      </select>
-      <ChevronDown className="signup-select-chevron" size={18} aria-hidden="true" />
-    </Field>
   );
 }
 
@@ -358,8 +342,9 @@ function ValidatorForm({ values, errors, onField }) {
   );
 }
 
-/* Shown in place of the form once registration succeeds. */
-function SuccessPanel({ role, email, name }) {
+/* Shown in place of the form once registration succeeds.
+   Validators also get the status pop-up; this panel lets them reopen it after closing it (Esc). */
+function SuccessPanel({ role, email, name, onViewStatus }) {
   const isStudent = role === 'student';
   const Icon = isStudent ? CircleCheckBig : BadgeCheck;
   return (
@@ -368,9 +353,15 @@ function SuccessPanel({ role, email, name }) {
       <h3>{isStudent ? 'Account created!' : 'Application submitted!'}</h3>
       <p>
         {isStudent
-          ? <>Welcome aboard, <strong>{name}</strong>. Your student account is ready. Log in to start your first simulation.</>
+          ? <>Welcome , <strong>{name}</strong>. Your student account is ready. Log in to start your first simulation.</>
           : <>A System Admin will review your credentials. We&apos;ll email <strong>{email}</strong> once scenario sign-off is enabled.</>}
       </p>
+      {!isStudent && onViewStatus && (
+        <button type="button" className="login-home-btn signup-status-btn" onClick={onViewStatus}>
+          <Hourglass size={18} aria-hidden="true" />
+          <span>View Application Status</span>
+        </button>
+      )}
       <Link to="/login" state={{ email, role }} className="login-submit signup-success-btn">
         <span>{isStudent ? 'Continue to Login' : 'Back to Login'}</span>
         <PixelArrow className="login-pixel-arrow" />
@@ -390,7 +381,11 @@ export default function SignupPage() {
   const [forms, setForms] = useState({ student: EMPTY_STUDENT, validator: EMPTY_VALIDATOR });
   const [errors, setErrors] = useState({ student: {}, validator: {} });
   const [submitted, setSubmitted] = useState({ student: false, validator: false });
+  // Student flow:   form -> 2FA pop-up -> success panel.
+  // Validator flow: form -> success panel + "application under review" pop-up.
+  const [pending2FA, setPending2FA] = useState(null);
   const [done, setDone] = useState(null);
+  const [statusOpen, setStatusOpen] = useState(false);
 
   const values = forms[role];
   const RoleIcon = ROLES.find((r) => r.id === role).icon;
@@ -422,8 +417,26 @@ export default function SignupPage() {
       document.getElementById(`${role}-${firstInvalid}`)?.focus();
       return;
     }
-    // TODO: send the registration / application to the backend once it exists.
-    setDone({ role, email: values.email.trim(), name: values.displayName?.trim() });
+    const account = { role, email: values.email.trim(), name: values.displayName?.trim() };
+    if (role === 'student') {
+      setPending2FA(account);
+      return;
+    }
+    // TODO: send the validator application to the backend once it exists.
+    setDone({
+      ...account,
+      professionalRole: values.professionalRole,
+      license: values.license,
+      specialization: values.specialization,
+      submittedAt: new Date(),
+    });
+    setStatusOpen(true);
+  }
+
+  function handleVerified() {
+    // TODO: send the registration + verified 2FA setup to the backend once it exists.
+    setDone(pending2FA);
+    setPending2FA(null);
   }
 
   return (
@@ -454,7 +467,7 @@ export default function SignupPage() {
           </header>
 
           {done ? (
-            <SuccessPanel {...done} />
+            <SuccessPanel {...done} onViewStatus={() => setStatusOpen(true)} />
           ) : (
             <form className="login-form" onSubmit={handleSubmit} noValidate>
               <RoleTabs value={role} onChange={switchRole} />
@@ -488,6 +501,23 @@ export default function SignupPage() {
           </footer>
         </section>
       </div>
+
+      {/* ---------- Pop-ups ---------- */}
+      {pending2FA && (
+        <TwoFactorModal
+          email={pending2FA.email}
+          onBack={() => setPending2FA(null)}
+          onVerified={handleVerified}
+        />
+      )}
+
+      {done?.role === 'validator' && (
+        <ValidatorPendingModal
+          open={statusOpen}
+          application={done}
+          onClose={() => setStatusOpen(false)}
+        />
+      )}
     </div>
   );
 }

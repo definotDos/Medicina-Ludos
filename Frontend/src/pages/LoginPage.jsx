@@ -1,24 +1,9 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { GraduationCap, Mail, Stethoscope } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import PixelArrow from '../components/PixelArrow.jsx';
 import { AuthBackdrop, Brand, Field, PasswordField } from '../components/auth/AuthShared.jsx';
 import { EMAIL_PATTERN, useAuthTheme } from '../components/auth/authUtils.js';
-
-const ROLES = [
-  {
-    id: 'student',
-    label: 'Student',
-    icon: GraduationCap,
-    description: 'Practice clinical scenarios and track your progress.',
-  },
-  {
-    id: 'validator',
-    label: 'Validator',
-    icon: Stethoscope,
-    description: 'Review and validate scenarios for clinical accuracy.',
-  },
-];
 
 function validate({ email, password }) {
   const errors = {};
@@ -28,43 +13,15 @@ function validate({ email, password }) {
   return errors;
 }
 
-function RolePicker({ value, onChange }) {
-  const active = ROLES.find((r) => r.id === value);
-  return (
-    <fieldset className="login-section">
-      <legend className="login-step">Choose your role</legend>
-      <div className="login-roles" role="radiogroup" aria-label="Account role">
-        {ROLES.map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            role="radio"
-            aria-checked={value === id}
-            className={value === id ? 'is-active' : ''}
-            onClick={() => onChange(id)}
-          >
-            <Icon size={18} aria-hidden="true" />
-            <span>{label}</span>
-          </button>
-        ))}
-      </div>
-      <p className="login-role-hint" aria-live="polite">{active.description}</p>
-    </fieldset>
-  );
-}
-
 export default function LoginPage() {
   const navigate = useNavigate();
   const themeClass = useAuthTheme();
-  // Coming from Sign Up: pre-fill the email and role that were just registered.
+  // Coming from Sign Up: pre-fill the email that was just registered.
   const prefill = useLocation().state ?? {};
-  const [role, setRole] = useState(prefill.role === 'validator' ? 'validator' : 'student');
   const [values, setValues] = useState({ email: prefill.email ?? '', password: '' });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [remember, setRemember] = useState(false);
-
-  const roleLabel = ROLES.find((r) => r.id === role).label;
 
   useEffect(() => {
     document.title = 'Login · Medicina Ludus';
@@ -87,7 +44,8 @@ export default function LoginPage() {
       return;
     }
     // TODO: replace with the real authentication request once the backend exists.
-    navigate('/dashboard', { state: { role, remember } });
+    // The account's role should come from its response.
+    navigate('/dashboard', { state: { remember } });
   }
 
   return (
@@ -112,41 +70,37 @@ export default function LoginPage() {
         <section className="login-card" aria-labelledby="login-card-title">
           <header className="login-card-header">
             <h2 id="login-card-title">Login</h2>
-            <p>Select your role, then enter your account details.</p>
+            <p>Enter your account details to continue.</p>
           </header>
 
           <form className="login-form" onSubmit={handleSubmit} noValidate>
-            <RolePicker value={role} onChange={setRole} />
-
-            <fieldset className="login-section">
-              <legend className="login-step">Account details</legend>
-
-              <Field id="login-email" label="Email address" icon={Mail} error={errors.email}>
-                <input
-                  id="login-email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="YourEmail@Gmail.com"
-                  value={values.email}
-                  onChange={(e) => updateField('email', e.target.value)}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? 'login-email-error' : undefined}
-                />
-              </Field>
-
-              <PasswordField
-                id="login-password"
-                value={values.password}
-                onChange={(v) => updateField('password', v)}
-                error={errors.password}
-                action={<button type="button" className="login-link">Forgot password?</button>}
+            <Field id="login-email" label="Email address" icon={Mail} error={errors.email}>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                placeholder="YourEmail@Gmail.com"
+                value={values.email}
+                onChange={(e) => updateField('email', e.target.value)}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'login-email-error' : undefined}
               />
+            </Field>
 
+            <PasswordField
+              id="login-password"
+              value={values.password}
+              onChange={(v) => updateField('password', v)}
+              error={errors.password}
+            />
+
+            <div className="login-options">
               <label className="login-remember">
                 <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
                 <span>Remember me</span>
               </label>
-            </fieldset>
+              <button type="button" className="login-link">Forgot password?</button>
+            </div>
 
             <button type="submit" className="login-submit">
               <svg className="login-icon" viewBox="0 0 23 36" aria-hidden="true">
@@ -154,7 +108,7 @@ export default function LoginPage() {
                 <rect width="9.47368" height="35.5933" />
                 <rect x="9" y="14" width="11.0526" height="9.04915" />
               </svg>
-              <span>Login as {roleLabel}</span>
+              <span>Login</span>
               <PixelArrow className="login-pixel-arrow" />
             </button>
           </form>

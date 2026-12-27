@@ -1,13 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { BURST, TEXT_SELECTOR } from './cursorConfig.js';
 
-/* Click effects for the syringe cursor.
-   The cursor itself is the browser's native cursor (see src/styles/cursor.css),
-   so it never lags behind the mouse. This component only:
-   1. swaps to the "plunger pressed" image while the button is held
-   2. plays an injection burst at the needle tip (the click point)
-   With "reduce motion" turned on, the burst is skipped. */
-
 const PRESS_CLASS = 'is-cursor-pressing';
 
 const random = (min, max) => min + Math.random() * (max - min);

@@ -163,6 +163,15 @@
   }
 }
 
+/* Footer link of the page you are on stays highlighted and underlined */
+.landing-page:is(.is-light-mode, .is-dark-mode) .landing-footer > nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.landing-page.is-light-mode .landing-footer > nav a[aria-current="page"] { color: #087f76; }
+.landing-page.is-dark-mode .landing-footer > nav a[aria-current="page"] { color: var(--dk-accent); }
+
 /*  Pixel buttons: one shared look for every landing button that carries the pixel arrow
     (hero "Get started", "Assess the patient", CTA "Get started"). Same height, padding,
     font, arrow size and gap so they line up as one set. */

@@ -1,0 +1,45 @@
+/* Themed dropdown used by components/auth/SelectField.jsx.
+   Colors come from the --lg-* tokens in login.css. */
+
+/* ---------- Closed field (same look as the text inputs) ---------- */
+/* Lets long values shorten with "…" instead of stretching the field. */
+.login-field:has(.select-trigger) { grid-template-columns: minmax(0, 1fr); }
+
+.select-trigger {
+  width: 100%; min-height: clamp(42px, 6vh, 50px); padding: 8px 40px 8px 46px;
+  border: 2px solid var(--lg-field-border); border-radius: 12px;
+  background: var(--lg-field); color: var(--lg-ink);
+  font-size: 19px; line-height: 1.2; letter-spacing: .03em; text-align: left;
+  outline: 3px solid transparent; outline-offset: 0;
+  transition: border-color .12s, box-shadow .12s;
+}
+.select-trigger > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-trigger.is-placeholder { color: color-mix(in srgb, var(--lg-ink-2) 60%, transparent); }
+.select-trigger:focus { border-color: var(--lg-accent); outline-color: rgba(32, 187, 168, .22); }
+.login-field.has-error .select-trigger { border-color: #d46a6a; }
+.login-field.has-error .select-trigger:focus { outline-color: rgba(212, 106, 106, .22); }
+
+.select-chevron {
+  position: absolute; right: 14px; color: var(--lg-ink-2); pointer-events: none;
+  transition: color .12s, transform .12s steps(2);
+}
+.login-input:focus-within .select-chevron { color: var(--lg-teal); }
+.select-trigger[aria-expanded='true'] + .select-chevron { transform: rotate(180deg); }
+
+/* ---------- Open list ---------- */
+.select-list {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20;
+  max-height: 260px; margin: 0; padding: 6px; overflow-y: auto; list-style: none;
+  border: 2px solid #20bba8; border-radius: 12px;
+  background: var(--lg-field); color: var(--lg-ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+}
+.select-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; border-radius: 7px;
+  font-size: 18px; line-height: 1.2; letter-spacing: .03em;
+  cursor: var(--cursor-hover), pointer;
+}
+.select-option svg { flex: 0 0 auto; }
+.select-option[aria-selected='true'] { color: var(--lg-teal); }
+.select-option.is-active { background: #20bba8; color: #062421; }

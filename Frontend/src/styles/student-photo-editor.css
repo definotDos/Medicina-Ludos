@@ -1,0 +1,215 @@
+/* =========================================================
+   Profile photo editor  (components/dashboard/photo/PhotoEditor.jsx)
+
+   Rendered inside .sd-page, so it uses the login color tokens (--lg-*)
+   and the dashboard tokens (--sd-*) from student-dashboard.css.
+   ========================================================= */
+
+/* ---------- Dialog ---------- */
+.sd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 20, 26, .55);
+  backdrop-filter: blur(3px);
+}
+
+.sd-modal {
+  width: min(440px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 22px 24px 24px;
+  border: 2px solid var(--lg-card-border);
+  border-radius: 26px;
+  background: var(--sd-solid);
+  box-shadow: var(--sd-card-shadow);
+}
+
+.sd-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.sd-modal-header h2 { margin: 0; color: var(--lg-ink); font-size: 34px; line-height: 1; }
+.sd-modal-header p { margin: 6px 0 0; color: var(--lg-ink-2); font-size: 17px; line-height: 1.25; }
+
+.sd-modal-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--px-clip);
+  background: transparent;
+  color: var(--lg-ink-2);
+}
+.sd-modal-close:hover { background: rgba(32, 187, 168, .14); color: var(--lg-ink); }
+
+/* ---------- Crop frame ---------- */
+.sd-crop {
+  position: relative;
+  width: min(280px, 100%);
+  aspect-ratio: 1;
+  margin: 18px auto 0;
+  overflow: hidden;
+  clip-path: var(--px-clip);
+  background: var(--lg-field);
+  cursor: grab; /* drag affordance; buttons keep the syringe cursor */
+  touch-action: none; /* lets touch drags move the photo instead of scrolling */
+  user-select: none;
+}
+.sd-crop:active { cursor: grabbing; }
+
+/* Size and position come from the crop (inline style, see photo/photoCrop.js). */
+.sd-crop img { position: absolute; max-width: none; pointer-events: none; }
+
+/* Teal pixel border drawn above the photo */
+.sd-crop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 4px var(--lg-teal), inset 0 -8px 0 var(--lg-teal-edge);
+  pointer-events: none;
+}
+
+/* Rule-of-thirds guide, shown while hovering or focused */
+.sd-crop-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, .45) 1px, transparent 1px) 0 0 / 33.34% 100%,
+    linear-gradient(rgba(255, 255, 255, .45) 1px, transparent 1px) 0 0 / 100% 33.34%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s steps(2);
+}
+.sd-crop:hover .sd-crop-grid,
+.sd-crop:focus-visible .sd-crop-grid { opacity: 1; }
+/* clip-path hides outer outlines, so the focus outline is drawn inside. */
+.sd-crop:focus-visible { outline: none; }
+.sd-crop:focus-visible .sd-crop-grid { outline: 2px dashed var(--lg-accent); outline-offset: -12px; }
+
+.sd-crop-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--lg-ink-2); font-size: 20px; }
+
+/* ---------- Zoom ---------- */
+.sd-zoom { display: flex; align-items: center; gap: 10px; width: min(280px, 100%); margin: 16px auto 0; }
+
+.sd-zoom-step {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--px-clip);
+  background: transparent;
+  color: var(--lg-teal);
+}
+.sd-zoom-step:hover:not(:disabled) { background: rgba(32, 187, 168, .14); }
+.sd-zoom-step:disabled { opacity: .4; cursor: var(--cursor-idle), auto; }
+
+/* Pixel slider: flat track, square thumb with a 3D edge */
+.sd-zoom input {
+  flex: 1;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  /* Range inputs are not in the cursor.css button list, so set the syringe here. */
+  cursor: var(--cursor-hover), pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.sd-zoom input::-webkit-slider-runnable-track { height: 8px; background: var(--lg-field-border); }
+.sd-zoom input::-moz-range-track { height: 8px; background: var(--lg-field-border); }
+.sd-zoom input::-webkit-slider-thumb {
+  width: 18px;
+  height: 24px;
+  margin-top: -8px;
+  border: 0;
+  background: var(--lg-teal);
+  box-shadow: inset 0 -4px 0 var(--lg-teal-edge);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.sd-zoom input::-moz-range-thumb {
+  width: 18px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--lg-teal);
+  box-shadow: inset 0 -4px 0 var(--lg-teal-edge);
+}
+.sd-zoom input:disabled { opacity: .4; cursor: var(--cursor-idle), auto; }
+
+/* ---------- Messages ---------- */
+.sd-photo-hint,
+.sd-photo-error { margin: 12px 0 0; font-size: 16px; text-align: center; }
+.sd-photo-hint { color: var(--lg-ink-2); }
+.sd-photo-error { display: flex; align-items: center; justify-content: center; gap: 6px; color: #c25050; }
+.is-dark-mode .sd-photo-error { color: #f09a9a; }
+
+/* ---------- Actions ---------- */
+.sd-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px solid var(--lg-field-border);
+}
+.sd-modal-spacer { flex: 1; }
+
+/* Pixel buttons, same recipe as the login buttons */
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 10px;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--px-clip);
+  font: inherit;
+  font-size: 19px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transition: transform .1s steps(2), background .1s steps(2), color .1s steps(2);
+}
+.sd-btn:disabled { opacity: .5; cursor: var(--cursor-idle), auto; }
+
+.sd-btn-primary {
+  background: var(--lg-navy);
+  color: var(--sd-on-button);
+  box-shadow: inset 0 -4px 0 var(--lg-shadow-edge), inset 0 3px 0 rgba(255, 255, 255, .14);
+}
+.sd-btn-primary:hover:not(:disabled) { background: var(--lg-navy-2); transform: translateY(-2px); }
+.sd-btn-primary:active:not(:disabled) { transform: translateY(2px); }
+
+.sd-btn-outline {
+  background: transparent;
+  color: var(--lg-teal);
+  box-shadow: inset 0 0 0 2px var(--lg-teal), inset 0 -4px 0 rgba(32, 187, 168, .35);
+}
+.sd-btn-outline:hover { background: rgba(32, 187, 168, .14); transform: translateY(-2px); }
+
+.sd-btn-text { padding-inline: 10px; background: transparent; color: var(--lg-ink-2); }
+.sd-btn-text:hover { background: rgba(32, 187, 168, .12); color: var(--lg-ink); }
+
+.sd-modal-close:focus-visible,
+.sd-zoom-step:focus-visible,
+.sd-btn:focus-visible { outline: 2px dashed var(--lg-accent); outline-offset: -6px; }
+.sd-zoom input:focus-visible { outline: 2px dashed var(--lg-accent); outline-offset: 4px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .sd-modal { padding: 18px 16px 20px; border-radius: 20px; }
+  .sd-modal-header h2 { font-size: 28px; }
+  .sd-modal-spacer { display: none; }
+  .sd-btn-primary { flex: 1 1 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-crop-grid, .sd-btn { transition: none; }
+}

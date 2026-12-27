@@ -1,0 +1,81 @@
+
+
+/* Content of the 2FA pop-up; the dialog, top bar and header come from auth-modal.css. */
+.tfa { display: grid; gap: clamp(12px, 2vh, 18px); }
+.tfa-body { display: grid; gap: clamp(12px, 2vh, 18px); animation: signup-panel-in .32s steps(4) both; }
+
+/* ---------- Back link ---------- */
+.tfa-back {
+  justify-self: start; display: inline-flex; align-items: center; gap: 6px;
+  padding: 0; border: 0; background: none; color: var(--lg-teal); font-size: 16px;
+}
+.tfa-back:hover { color: var(--lg-accent); }
+.tfa-back:focus-visible { outline: 2px dashed var(--lg-accent); outline-offset: 3px; }
+
+/* ---------- Instruction panel (QR / recovery) ---------- */
+.tfa-panel {
+  display: flex; align-items: center; gap: 16px; padding: 14px;
+  border: 2px solid var(--lg-field-border); background: rgba(32, 187, 168, .1);
+  clip-path: var(--px-clip);
+}
+.tfa-qr {
+  flex: 0 0 auto; width: 116px; height: 116px; padding: 4px;
+  border: 2px solid var(--lg-field-border); background: #fff; color: #102a43;
+  clip-path: var(--px-clip);
+}
+.tfa-qr svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.tfa-panel-icon {
+  display: grid; place-items: center; flex: 0 0 auto; width: 76px; height: 76px;
+  border: 2px solid var(--lg-field-border); background: var(--lg-field); color: var(--lg-teal);
+  clip-path: var(--px-clip);
+}
+.tfa-panel-copy { display: grid; gap: 6px; min-width: 0; }
+.tfa-panel-copy h4 { margin: 0; color: var(--lg-teal); font-size: 15px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
+.tfa-panel-copy p { margin: 0; color: var(--lg-ink-2); font-size: 16px; line-height: 1.3; }
+
+
+/* ---------- 6-digit code boxes ---------- */
+.tfa-code-field { display: grid; gap: 8px; }
+.tfa-code-label { color: #1f7a82; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+.is-dark-mode .tfa-code-label { color: #ffffff; }
+.is-light-mode .tfa-code-label { color: var(--lg-ink); }
+
+.tfa-code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tfa-code input {
+  width: 100%; min-width: 0; height: clamp(48px, 7vh, 58px); padding: 0;
+  border: 2px solid var(--lg-field-border); border-radius: 0; clip-path: var(--px-clip);
+  background: var(--lg-field); color: var(--lg-ink); caret-color: var(--lg-accent);
+  font-size: 28px; text-align: center; outline: none;
+  transition: border-color .1s steps(2), box-shadow .1s steps(2);
+}
+/* clip-path hides outer outlines, so focus is drawn inside the box. */
+.tfa-code input:focus { border-color: var(--lg-accent); box-shadow: inset 0 0 0 2px rgba(32, 187, 168, .35); }
+.tfa-code input.is-filled { border-color: var(--lg-teal); box-shadow: inset 0 -4px 0 rgba(32, 187, 168, .25); }
+.tfa-code.has-error input:not(.is-filled) { border-color: #d46a6a; }
+.tfa-code input:disabled { opacity: .6; }
+
+/* ---------- Submit / alternative methods ---------- */
+.tfa .login-submit:disabled { opacity: .75; cursor: progress; transform: none; }
+.tfa-alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.tfa-alt .login-link:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Why this matters ---------- */
+.tfa-why {
+  display: grid; gap: 4px; padding: 12px 14px;
+  border: 2px dashed var(--lg-field-border); background: rgba(32, 187, 168, .1);
+  clip-path: var(--px-clip);
+}
+.tfa-why h4 { margin: 0; color: var(--lg-teal); font-size: 14px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
+.tfa-why p { margin: 0; color: var(--lg-ink-2); font-size: 15px; line-height: 1.3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tfa-body { animation: none; }
+}
+
+/* ---------- Narrow screens (container: .auth-modal) ---------- */
+@container (max-width: 520px) {
+  .tfa-panel { flex-direction: column; align-items: flex-start; }
+  .tfa-code { gap: 6px; }
+  .tfa-code input { font-size: 22px; }
+  .tfa-alt { flex-direction: column; align-items: flex-start; }
+}

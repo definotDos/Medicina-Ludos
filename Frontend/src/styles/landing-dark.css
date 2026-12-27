@@ -139,16 +139,8 @@
 .landing-page.is-dark-mode .landing-account > a:not(.landing-vector-link):hover {
   border-color: var(--dk-accent);
   background: #1e3f48;
+  color: #fff;
 }
-/* Register is the main action, so it gets the mint accent. */
-.landing-page.is-dark-mode .landing-account .nav-register,
-.landing-page.is-dark-mode .landing-account .nav-register:hover {
-  border-color: var(--dk-accent);
-  background: var(--dk-accent);
-  color: var(--dk-on-accent);
-  box-shadow: 0 3px 0 var(--dk-accent-edge);
-}
-.landing-page.is-dark-mode .landing-account .nav-register:hover { filter: brightness(1.08); }
 
 /* The nav icons are navy SVGs; draw them light so they stay visible. */
 .landing-page.is-dark-mode .landing-vector-link img { filter: brightness(0) invert(.9); }

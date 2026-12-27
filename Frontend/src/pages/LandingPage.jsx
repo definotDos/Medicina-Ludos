@@ -1,9 +1,7 @@
 ﻿import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import LandingFrame from '../components/landing/LandingFrame.jsx';
 import PixelArrow from '../components/PixelArrow.jsx';
 import CategoryIcon from '../components/CategoryIcon.jsx';
-
-const THEME_KEY = 'ml-landing-theme';
 
 const categories = [
   { name: 'Pharmacology', icon: 'pharmacology' },
@@ -31,52 +29,6 @@ const learningFeatures = [
     text: 'Learn from decisions in a low-risk environment.',
   },
 ];
-
-function Brand() {
-  return (
-    <Link to="/" className="ml-brand" aria-label="Medicina Ludus home">
-      <img className="ml-logo" src="/assets/characters/LOGO.svg" alt="" />
-      <span>MEDICINA<br />LUDUS</span>
-    </Link>
-  );
-}
-
-function LandingHeader({ isLightMode, onToggleTheme }) {
-  return (
-    <header className="landing-nav">
-      <Brand />
-      <nav className="landing-links" aria-label="Main navigation">
-        <a href="#categories">Categories</a>
-        <a href="#contact">Contact</a>
-        <a href="#features">How To Play?</a>
-      </nav>
-      <div className="landing-account">
-        <button
-          className="theme-toggle"
-          type="button"
-          onClick={onToggleTheme}
-          aria-pressed={isLightMode}
-          aria-label={`Switch to ${isLightMode ? 'dark' : 'light'} mode`}
-          title={`Switch to ${isLightMode ? 'dark' : 'light'} mode`}
-        >
-          {isLightMode ? (
-            <img className="theme-dark-icon" src="/assets/icons/DarkIcon%201.svg" alt="" />
-          ) : (
-            <img className="theme-light-icon" src="/assets/icons/Light%20mode%20icon.svg" alt="" />
-          )}
-        </button>
-        <a className="landing-vector-link" href="#categories" aria-label="Browse the clinical database">
-          <img src="/assets/icons/Vector%20DB.svg" alt="" />
-        </a>
-        <a className="landing-vector-link" href="#features" aria-label="Explore learning tools">
-          <img src="/assets/icons/Vector.svg" alt="" />
-        </a>
-        <Link to="/login">Login</Link>
-        <Link className="nav-register" to="/signup">Register</Link>
-      </div>
-    </header>
-  );
-}
 
 function HeroSection() {
   return (
@@ -198,85 +150,21 @@ function FeaturesSection() {
   );
 }
 
-/* Floating button that appears after scrolling and returns to the top of the page. */
-function BackToTop() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setIsVisible(window.scrollY > 480);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  function scrollToTop() {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  }
-
-  return (
-    <button
-      type="button"
-      className={`back-to-top${isVisible ? ' is-visible' : ''}`}
-      onClick={scrollToTop}
-      aria-label="Back to top"
-      title="Back to top"
-      tabIndex={isVisible ? 0 : -1}
-    >
-      <PixelArrow className="back-to-top-arrow" />
-    </button>
-  );
-}
-
-function LandingFooter() {
-  return (
-    <footer id="contact" className="landing-footer">
-      <div className="footer-brand">
-        <Brand />
-        <p>A virtual learning space for smarter, safer clinical decisions.</p>
-      </div>
-      <nav aria-label="Footer navigation">
-        <b>QUICK LINKS</b>
-        <a href="#features">ABOUT US</a>
-        <a href="#categories">REFERENCES</a>
-        <a href="#contact">CONTACT SUPPORT</a>
-        <a href="#contact">PRIVACY POLICY</a>
-      </nav>
-      <div className="sdg">
-        <b>UN SUSTAINABLE DEVELOPMENT GOALS</b>
-        <div><span><i>3</i>GOOD HEALTH<br />&amp; WELL-BEING</span><span><i>4</i>QUALITY<br />EDUCATION</span></div>
-      </div>
-      <small className="footer-copyright">© 2026 Medicina Ludus</small>
-    </footer>
-  );
-}
-
 export default function LandingPage() {
-  const [isLightMode, setIsLightMode] = useState(() => localStorage.getItem(THEME_KEY) === 'light');
-
-  useEffect(() => {
-    localStorage.setItem(THEME_KEY, isLightMode ? 'light' : 'dark');
-  }, [isLightMode]);
-
   return (
-    <div className={`landing-page ${isLightMode ? 'is-light-mode' : 'is-dark-mode'}`}>
-      <LandingHeader isLightMode={isLightMode} onToggleTheme={() => setIsLightMode((current) => !current)} />
-      <main>
-        <HeroSection />
-        <CategoriesSection />
-        <SimulationSection />
-        <FeaturesSection />
-        <section className="cta-panel" aria-labelledby="cta-title">
-          <div>
-            <span className="eyebrow mint">START YOUR JOURNEY</span>
-            <h2 id="cta-title">Ready to test your clinical thinking?</h2>
-            <p>Start exploring nursing scenarios and learn from every decision.</p>
-          </div>
-          <Link className="solid-button pixel-button" to="/scenarios">Get started <PixelArrow className="landing-pixel-arrow" /></Link>
-        </section>
-      </main>
-      <LandingFooter />
-      <BackToTop />
-    </div>
+    <LandingFrame>
+      <HeroSection />
+      <CategoriesSection />
+      <SimulationSection />
+      <FeaturesSection />
+      <section className="cta-panel" aria-labelledby="cta-title">
+        <div>
+          <span className="eyebrow mint">START YOUR JOURNEY</span>
+          <h2 id="cta-title">Ready to test your clinical thinking?</h2>
+          <p>Start exploring nursing scenarios and learn from every decision.</p>
+        </div>
+        <Link className="solid-button pixel-button" to="/scenarios">Get started <PixelArrow className="landing-pixel-arrow" /></Link>
+      </section>
+    </LandingFrame>
   );
 }

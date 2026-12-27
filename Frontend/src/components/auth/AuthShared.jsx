@@ -41,7 +41,7 @@ export function FieldError({ id, children }) {
   );
 }
 
-/* Label + icon-prefixed input wrapper. Pass the <input>/<select> as children. */
+/* Label + icon-prefixed input wrapper. Pass the control as children. */
 export function Field({ id, label, icon: Icon, error, children, action, className = '' }) {
   return (
     <div className={`login-field${error ? ' has-error' : ''} ${className}`.trim()}>
