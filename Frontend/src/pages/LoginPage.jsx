@@ -22,6 +22,8 @@ export default function LoginPage() {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [remember, setRemember] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     document.title = 'Login · Medicina Ludus';
@@ -34,18 +36,31 @@ export default function LoginPage() {
     if (submitted) setErrors(validate(next));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     setSubmitted(true);
+    setAuthError('');
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length) {
       document.getElementById(found.email ? 'login-email' : 'login-password')?.focus();
       return;
     }
-    // TODO: replace with the real authentication request once the backend exists.
-    // The account's role should come from its response.
-    navigate('/dashboard', { state: { remember } });
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: values.email.trim(), password: values.password }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Login failed. Please try again.');
+      navigate('/dashboard', { state: { remember, user: result.user } });
+    } catch (error) {
+      setAuthError(error.message || 'Could not connect to the login service. Is the backend running?');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -94,6 +109,8 @@ export default function LoginPage() {
               error={errors.password}
             />
 
+            {authError && <p className="login-auth-error" role="alert">{authError}</p>}
+
             <div className="login-options">
               <label className="login-remember">
                 <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
@@ -102,13 +119,13 @@ export default function LoginPage() {
               <button type="button" className="login-link">Forgot password?</button>
             </div>
 
-            <button type="submit" className="login-submit">
+            <button type="submit" className="login-submit" disabled={isSubmitting}>
               <svg className="login-icon" viewBox="0 0 23 36" aria-hidden="true">
                 <rect x="20" y="4" width="3" height="29" />
                 <rect width="9.47368" height="35.5933" />
                 <rect x="9" y="14" width="11.0526" height="9.04915" />
               </svg>
-              <span>Login</span>
+              <span>{isSubmitting ? 'Signing in…' : 'Login'}</span>
               <PixelArrow className="login-pixel-arrow" />
             </button>
           </form>
