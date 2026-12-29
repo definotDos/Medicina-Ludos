@@ -13,7 +13,7 @@ export default function ProgressCard({ student }) {
 
       <div className="sd-progress-body">
         <div className="sd-points">
-          <CountUp value={student.points} delay={0.4} className="sd-points-value" />
+          <CountUp value={student.points} className="sd-points-value" />
           <span className="sd-points-caption">Total points</span>
         </div>
 
@@ -34,7 +34,7 @@ export default function ProgressCard({ student }) {
               className="sd-bar-fill"
               initial={{ width: 0 }}
               animate={{ width: `${percent}%` }}
-              transition={{ duration: 1.3, delay: 0.5, ease: EASE_OUT }}
+              transition={{ duration: 0.7, ease: EASE_OUT }}
             />
           </div>
         </div>

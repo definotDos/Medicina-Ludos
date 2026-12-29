@@ -4,7 +4,7 @@ import { animate, useInView, useReducedMotion } from 'framer-motion';
 const format = (n) => Math.round(n).toLocaleString('en-US');
 
 /* Counts from 0 up to `value` the first time it scrolls into view. */
-export default function CountUp({ value, duration = 1.4, delay = 0, className }) {
+export default function CountUp({ value, duration = 0.7, delay = 0, className }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   const reduceMotion = useReducedMotion();

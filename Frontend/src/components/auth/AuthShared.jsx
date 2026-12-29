@@ -1,6 +1,7 @@
 /* Pieces shared by the Login and Sign Up pages, so both stay visually identical. */
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import MotionGrid from '../MotionGrid.jsx';
 import { CircleAlert, Eye, EyeOff, LockKeyhole } from 'lucide-react';
 
 export function Brand() {
@@ -12,10 +13,11 @@ export function Brand() {
   );
 }
 
-/* Decorative crosses, blobs and a stethoscope outline behind the page. */
+/* Decorative grid, crosses, blobs and a stethoscope outline behind the page. */
 export function AuthBackdrop() {
   return (
     <div className="login-backdrop" aria-hidden="true">
+      <MotionGrid />
       <span className="login-blob login-blob-tr" />
       <span className="login-blob login-blob-bl" />
       <span className="login-cross login-cross-lg" />

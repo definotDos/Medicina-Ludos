@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom';
 import BackToTop from '../BackToTop.jsx';
+import MotionGrid from '../MotionGrid.jsx';
 
 const THEME_KEY = 'ml-landing-theme';
 
@@ -31,7 +32,7 @@ function LandingHeader({ isLightMode, onToggleTheme }) {
           title={`Switch to ${isLightMode ? 'dark' : 'light'} mode`}
         >
           {isLightMode ? (
-            <img className="theme-dark-icon" src="/assets/icons/DarkIcon%201.svg" alt="" />
+            <img className="theme-dark-icon" src="/assets/icons/moon.webp" alt="" />
           ) : (
             <img className="theme-light-icon" src="/assets/icons/Light%20mode%20icon.svg" alt="" />
           )}
@@ -95,6 +96,7 @@ export default function LandingFrame({ children }) {
 
   return (
     <div className={`landing-page ${isLightMode ? 'is-light-mode' : 'is-dark-mode'}`}>
+      <MotionGrid />
       <LandingHeader isLightMode={isLightMode} onToggleTheme={() => setIsLightMode((current) => !current)} />
       <main>{children}</main>
       <LandingFooter />

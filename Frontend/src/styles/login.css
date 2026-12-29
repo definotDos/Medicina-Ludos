@@ -54,6 +54,8 @@
   --lg-shadow-edge: #1d7a6e;
   background-image: radial-gradient(rgba(90, 220, 196, .08) 1.5px, transparent 1.5px);
 }
+/* The dark cards are nearly solid: the blur can't be seen, but it slows every frame. */
+.login-page.is-dark-mode :is(.login-card, .sd-card, .sd-catalog-band) { backdrop-filter: none; }
 
 /* ---------- Decorative backdrop ---------- */
 .login-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }

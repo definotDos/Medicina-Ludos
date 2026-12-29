@@ -19,7 +19,7 @@
 
 .signup-card {
   max-width: 660px;
-  animation: signup-card-in .45s steps(6) both;
+  animation: signup-card-in .3s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 /* ---------- Account type tabs ---------- */
@@ -30,7 +30,7 @@
 .signup-panel {
   display: grid;
   gap: clamp(12px, 2vh, 18px);
-  animation: signup-panel-in .32s steps(4) both;
+  animation: signup-panel-in .2s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 /* Two fields per row; .signup-span takes the full row. */
@@ -85,7 +85,7 @@
 .signup-success {
   display: grid; justify-items: center; gap: 12px; padding: clamp(12px, 3vh, 28px) 0 4px;
   text-align: center;
-  animation: signup-pop .4s steps(5) both;
+  animation: signup-pop .25s cubic-bezier(.22, 1, .36, 1) both;
 }
 .signup-success-icon {
   display: grid; place-items: center; width: 84px; height: 84px;
@@ -99,7 +99,7 @@
 .signup-success strong { color: var(--lg-teal); font-weight: 400; }
 .signup-success-btn { width: 100%; margin-top: 8px; }
 
-/* ---------- Animations (stepped, to match the pixel style) ---------- */
+/* ---------- Animations ---------- */
 @keyframes signup-card-in {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: none; }

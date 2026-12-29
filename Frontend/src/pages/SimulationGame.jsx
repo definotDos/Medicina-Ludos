@@ -16,7 +16,7 @@ export default function SimulationGame() {
           <div className="scenario-dots" aria-hidden="true"><i /><i /><i /></div>
         </header>
         <div className="scenario-art">
-          <img src="/assets/characters/PatientUi.svg" alt="Patient resting in a hospital bed with an IV and bedside table" />
+          <img src="/assets/characters/patient-ui.webp" alt="Patient resting in a hospital bed with an IV and bedside table" />
           <aside className="vitals-card" aria-label="Patient monitor: heart rate 82 beats per minute, blood pressure 120 over 80, oxygen saturation 98 percent">
             <span className="vitals-title">PATIENT MONITOR</span>
             <svg className="vitals-wave" viewBox="0 0 140 24" role="presentation"><path d="M1 14h35l8-1 7-10 7 18 8-14 7 7h66" /></svg>

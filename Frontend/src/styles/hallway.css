@@ -1,0 +1,153 @@
+/* =========================================================
+   Hallway pop-up shared by login and logout  (components/hallway/*)
+   The scene is 128 pixels wide, so the card is a multiple of 128
+   (4x, 3x or 2x) and every drawn pixel stays sharp.
+   ========================================================= */
+
+html:has(.hallway-modal[open]) { overflow: hidden; }
+
+.hallway-modal {
+  --hw-surface: #effffb;
+  --hw-ink: #163c4c;
+  --hw-ink-2: #42616a;
+  --hw-accent: #20bba8;
+  --hw-border: #205063;
+  --hw-track: #c5ece3;
+  --hw-button: #1f7a80;
+  --hw-button-edge: #155a5f;
+  --hw-on-button: #f5fbff;
+  --hw-wall: #c9f1e9;
+  --hw-rail: #8fd9cc;
+  --hw-floor: #7cc4bb;
+  --hw-tile: #97d6cd;
+  --hw-frame: #205063;
+  --hw-sky: #8fd3f0;
+  --hw-star: #fffbe0;
+  --hw-doorway: #123640;
+  --hw-scale: 4;
+
+  box-sizing: content-box;
+  width: calc(128px * var(--hw-scale));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden auto;
+  border: 2px solid var(--hw-border);
+  border-radius: 24px;
+  outline: none;
+  background: var(--hw-surface);
+  color: var(--hw-ink);
+  font-family: 'Jersey 10', sans-serif;
+  box-shadow: 0 6px 0 rgba(32, 80, 99, .35), 0 24px 60px rgba(10, 40, 45, .35);
+}
+.hallway-modal.is-dark-mode {
+  --hw-surface: #11232a;
+  --hw-ink: #e8f4f2;
+  --hw-ink-2: #b2c8c7;
+  --hw-accent: #5adcc4;
+  --hw-border: #36606b;
+  --hw-track: #0b191e;
+  --hw-button: #5adcc4;
+  --hw-button-edge: #1d7a6e;
+  --hw-on-button: #062421;
+  --hw-wall: #2b5f6a;
+  --hw-rail: #3f7f88;
+  --hw-floor: #1d434d;
+  --hw-tile: #295661;
+  --hw-frame: #0f2a32;
+  --hw-sky: #14304f;
+  --hw-doorway: #071418;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .45), 0 24px 60px rgba(0, 0, 0, .5);
+}
+.hallway-modal::backdrop { background: rgba(10, 35, 40, .6); backdrop-filter: blur(3px); }
+
+/* ---------- Scene ---------- */
+.hallway-scene { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--hw-border); }
+.px-wall { fill: var(--hw-wall); }
+.px-rail { fill: var(--hw-rail); }
+.px-trim, .px-frame { fill: var(--hw-frame); }
+.px-floor { fill: var(--hw-floor); }
+.px-tile { fill: var(--hw-tile); }
+.px-sky { fill: var(--hw-sky); }
+.px-star { fill: var(--hw-star); }
+.px-doorway { fill: var(--hw-doorway); }
+
+/* White with a dark edge, so names stay readable on the wall and in the doorway */
+.hallway-name {
+  fill: #f7fffd;
+  stroke: #101b1d;
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 6px; /* scene pixels */
+  text-anchor: middle;
+}
+
+/* ---------- Text ---------- */
+.hallway-copy { display: grid; justify-items: center; gap: 8px; padding: 20px 24px 26px; text-align: center; }
+.hallway-copy h2 { margin: 0; color: var(--hw-ink); font-size: 36px; font-weight: 400; line-height: 1; }
+.hallway-copy p { margin: 0; color: var(--hw-ink-2); font-size: 20px; line-height: 1.2; }
+.hallway-dots i { font-style: normal; }
+
+/* ---------- Footer: progress bar, or the logout buttons in the same space ---------- */
+.hallway-footer { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 48px; margin-top: 8px; }
+
+.hallway-bar { width: 100%; height: 18px; padding: 3px; border: 2px solid var(--hw-border); background: var(--hw-track); }
+.hallway-bar span { display: block; height: 100%; background: var(--hw-accent); transform-origin: left; }
+
+/* ---------- Animations ---------- */
+.hallway-modal[open] { animation: hallway-pop .2s cubic-bezier(.22, 1, .36, 1) both; }
+.hallway-modal::backdrop { animation: hallway-fade .18s ease-out both; }
+.hallway-modal.is-closing,
+.hallway-modal.is-closing::backdrop { animation: hallway-fade-out .16s ease-out both; }
+
+/* 118 steps of one scene pixel each */
+.hallway-walkers { animation: hallway-walk var(--walk-duration) steps(118) both; }
+.hallway-body { animation: hallway-bob .32s step-end infinite; }
+.hallway-step-wide { animation: hallway-blink .32s step-end infinite; }
+.hallway-step-closed { animation: hallway-blink .32s step-end -.16s infinite; }
+
+.hallway-bar span { animation: hallway-fill var(--walk-duration) linear both; }
+.hallway-dots i { animation: hallway-dot 1.2s step-end infinite; }
+.hallway-dots i:nth-child(2) { animation-name: hallway-dot-2; }
+.hallway-dots i:nth-child(3) { animation-name: hallway-dot-3; }
+
+/* Login: walk in from the door to the spots; the bar only completes once the login has worked */
+.hallway-modal.is-arrive .hallway-walkers { animation-name: hallway-walk-in; }
+.hallway-modal.is-arrive .hallway-bar span { animation-name: hallway-fill-most; }
+.hallway-modal.is-done .hallway-bar span { animation: none; }
+
+@keyframes hallway-pop {
+  from { opacity: 0; transform: translateY(16px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hallway-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hallway-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hallway-walk { from { transform: none; } to { transform: translateX(118px); } }
+@keyframes hallway-walk-in { from { transform: translateX(-118px); } to { transform: none; } }
+/* Body dips one pixel on the wide step */
+@keyframes hallway-bob { 0% { transform: translateY(1px); } 50%, 100% { transform: none; } }
+@keyframes hallway-blink { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
+@keyframes hallway-fill { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes hallway-fill-most { from { transform: scaleX(0); } to { transform: scaleX(.9); } }
+@keyframes hallway-dot { 0% { opacity: 0; } 25%, 100% { opacity: 1; } }
+@keyframes hallway-dot-2 { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes hallway-dot-3 { 0% { opacity: 0; } 75%, 100% { opacity: 1; } }
+
+/* Animations off: everyone stands in the hallway */
+.hallway-modal.is-still,
+.hallway-modal.is-still::backdrop,
+.hallway-modal.is-still * { animation: none; transition: none; }
+.hallway-modal.is-still .hallway-step-wide { visibility: hidden; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 560px) {
+  .hallway-modal { --hw-scale: 3; }
+  .hallway-copy h2 { font-size: 32px; }
+  .hallway-copy p { font-size: 18px; }
+}
+@media (max-width: 410px) {
+  .hallway-modal { --hw-scale: 2; }
+  .hallway-copy { padding: 16px 16px 20px; }
+}

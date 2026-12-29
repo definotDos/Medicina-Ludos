@@ -1,0 +1,32 @@
+/* Logout pop-up: Confirm / Later step  (components/logout/LogoutModal.jsx)
+   The card, scene and colors (--hw-*) come from styles/hallway.css. */
+
+.logout-button {
+  flex: 0 1 160px;
+  height: 48px;
+  padding: 0 12px 4px;
+  border: 2px solid var(--hw-button);
+  background: transparent;
+  color: var(--hw-button);
+  font-size: 22px;
+  letter-spacing: .02em;
+  line-height: 1;
+  box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--hw-button) 35%, transparent);
+  /* Stepped pixel corners */
+  clip-path: polygon(
+    0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+  transition: transform .1s steps(2);
+}
+.logout-button.is-confirm { background: var(--hw-button); color: var(--hw-on-button); box-shadow: inset 0 -5px 0 var(--hw-button-edge); }
+.logout-button:hover { transform: translateY(-2px); }
+.logout-button:active { transform: translateY(2px); }
+/* clip-path hides outer outlines, so the focus outline is inside */
+.logout-button:focus-visible { outline: 2px dashed currentColor; outline-offset: -7px; }
+
+/* Waiting for an answer: everyone stands where the walk will start */
+.hallway-modal.is-waiting :is(.hallway-walkers, .hallway-body, .hallway-step-wide, .hallway-step-closed) { animation: none; }
+.hallway-modal.is-waiting .hallway-step-wide { visibility: hidden; }

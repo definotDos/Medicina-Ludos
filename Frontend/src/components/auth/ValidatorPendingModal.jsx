@@ -1,11 +1,11 @@
 
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Hourglass, LifeBuoy, LogOut, RefreshCw } from 'lucide-react';
+import useLogout from '../../hooks/useLogout.js';
 import AuthModal from './AuthModal.jsx';
+import { FAKE_REQUEST_MS } from './authUtils.js';
 
 const SUPPORT_EMAIL = 'support@medicina-ludus.example'; // TODO: real support address
-const CHECK_DELAY_MS = 900; // fake network delay so the loading state is visible
 
 /* Hide most of the license number; keep the last 3 characters so the applicant can recognise it. */
 function maskLicense(license) {
@@ -30,6 +30,7 @@ function formatTime(date) {
 }
 
 export default function ValidatorPendingModal({ open, application, onClose }) {
+  const logout = useLogout();
   const checkTimer = useRef(null);
   const [checking, setChecking] = useState(false);
   const [lastChecked, setLastChecked] = useState(null);
@@ -43,7 +44,7 @@ export default function ValidatorPendingModal({ open, application, onClose }) {
     checkTimer.current = setTimeout(() => {
       setChecking(false);
       setLastChecked(new Date());
-    }, CHECK_DELAY_MS);
+    }, FAKE_REQUEST_MS);
   }
 
   const rows = [
@@ -107,10 +108,10 @@ export default function ValidatorPendingModal({ open, application, onClose }) {
           <LifeBuoy size={18} aria-hidden="true" />
           <span>Contact System Support</span>
         </a>
-        <Link to="/login" replace className="login-link vp-logout">
+        <button type="button" className="login-link vp-logout" onClick={() => logout({ replace: true })}>
           <LogOut size={16} aria-hidden="true" />
           <span>Log Out</span>
-        </Link>
+        </button>
       </div>
     </AuthModal>
   );

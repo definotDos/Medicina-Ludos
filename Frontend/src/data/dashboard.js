@@ -31,6 +31,5 @@ export const profileMenu = [
   { id: 'catalog', label: 'Scenario Catalog', icon: 'catalog', href: '#scenario-catalog' },
   { id: 'badges', label: 'My Badges Vault', icon: 'badges', href: '#badges-vault' },
   { id: 'home', label: 'Back to Home', icon: 'home', to: '/' },
-  // TODO: clear the session here once real authentication exists.
-  { id: 'logout', label: 'Log out', icon: 'logout', to: '/login', danger: true },
+  { id: 'logout', label: 'Log out', icon: 'logout', action: 'logout', danger: true },
 ];

@@ -1,0 +1,78 @@
+/* Animated dark-mode background shared by every page  (components/MotionGrid.jsx)
+   Only transform and opacity are animated, so the browser moves finished layers
+   instead of repainting the whole screen on every frame. */
+
+.motion-grid { display: none; }
+
+.is-dark-mode .motion-grid {
+  --grid-minor: 32px;
+  --grid-major: 160px;
+  --grid-line: rgba(90, 220, 196, .06);
+  --grid-line-major: rgba(90, 220, 196, .13);
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.motion-grid-mask,
+.motion-grid-glow { position: absolute; inset: 0; }
+
+/* Fades the grid out towards the edges */
+.motion-grid-mask {
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* One large square bigger than the screen, so drifting by one square loops seamlessly */
+.motion-grid-lines {
+  position: absolute;
+  inset: calc(var(--grid-major) * -1) 0 0 calc(var(--grid-major) * -1);
+  background-image:
+    linear-gradient(var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    var(--grid-major) var(--grid-major),
+    var(--grid-major) var(--grid-major),
+    var(--grid-minor) var(--grid-minor),
+    var(--grid-minor) var(--grid-minor);
+  animation: motion-grid-drift 48s linear infinite;
+}
+
+.motion-grid-glow {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(90, 220, 196, .14), transparent 32%),
+    radial-gradient(circle at 88% 72%, rgba(45, 150, 170, .13), transparent 34%);
+  animation: motion-grid-glow 9s ease-in-out infinite alternate;
+}
+
+.motion-grid-scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 260px;
+  background: linear-gradient(to bottom, transparent, rgba(90, 220, 196, .07) 45%, rgba(90, 220, 196, .14) 50%, transparent 52%);
+  animation: motion-grid-scan 11s linear infinite;
+}
+
+@keyframes motion-grid-drift { to { transform: translate3d(var(--grid-major), var(--grid-major), 0); } }
+@keyframes motion-grid-scan {
+  from { transform: translate3d(0, -260px, 0); }
+  to { transform: translate3d(0, calc(100vh + 260px), 0); }
+}
+@keyframes motion-grid-glow { from { opacity: .7; } to { opacity: 1; } }
+
+/* Respect users who turn off motion: keep the grid, stop the effects. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-grid-lines, .motion-grid-glow { animation: none; }
+  .motion-grid-scan { display: none; }
+}
+
+/* Smaller screens: a tighter grid fits better. */
+@media (max-width: 620px) {
+  .is-dark-mode .motion-grid { --grid-minor: 24px; --grid-major: 120px; }
+}

@@ -1,9 +1,10 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mail } from 'lucide-react';
 import PixelArrow from '../components/PixelArrow.jsx';
 import { AuthBackdrop, Brand, Field, PasswordField } from '../components/auth/AuthShared.jsx';
 import { EMAIL_PATTERN, useAuthTheme } from '../components/auth/authUtils.js';
+import useLogin from '../hooks/useLogin.js';
 
 function validate({ email, password }) {
   const errors = {};
@@ -13,8 +14,20 @@ function validate({ email, password }) {
   return errors;
 }
 
+async function requestLogin({ email, password }) {
+  const response = await fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ email: email.trim(), password }),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Login failed. Please try again.');
+  return result;
+}
+
 export default function LoginPage() {
   const navigate = useNavigate();
+  const login = useLogin();
   const themeClass = useAuthTheme();
   // Coming from Sign Up: pre-fill the email that was just registered.
   const prefill = useLocation().state ?? {};
@@ -23,7 +36,7 @@ export default function LoginPage() {
   const [submitted, setSubmitted] = useState(false);
   const [remember, setRemember] = useState(false);
   const [authError, setAuthError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmitting = useRef(false); // stops a double click from sending two requests
 
   useEffect(() => {
     document.title = 'Login · Medicina Ludus';
@@ -38,6 +51,7 @@ export default function LoginPage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (isSubmitting.current) return;
     setSubmitted(true);
     setAuthError('');
     const found = validate(values);
@@ -46,20 +60,15 @@ export default function LoginPage() {
       document.getElementById(found.email ? 'login-email' : 'login-password')?.focus();
       return;
     }
-    setIsSubmitting(true);
+    isSubmitting.current = true;
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: values.email.trim(), password: values.password }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Login failed. Please try again.');
+      // Shows the loading pop-up until the request is done.
+      const result = await login(() => requestLogin(values));
       navigate('/dashboard', { state: { remember, user: result.user } });
     } catch (error) {
       setAuthError(error.message || 'Could not connect to the login service. Is the backend running?');
     } finally {
-      setIsSubmitting(false);
+      isSubmitting.current = false;
     }
   }
 
@@ -119,13 +128,13 @@ export default function LoginPage() {
               <button type="button" className="login-link">Forgot password?</button>
             </div>
 
-            <button type="submit" className="login-submit" disabled={isSubmitting}>
+            <button type="submit" className="login-submit">
               <svg className="login-icon" viewBox="0 0 23 36" aria-hidden="true">
                 <rect x="20" y="4" width="3" height="29" />
                 <rect width="9.47368" height="35.5933" />
                 <rect x="9" y="14" width="11.0526" height="9.04915" />
               </svg>
-              <span>{isSubmitting ? 'Signing in…' : 'Login'}</span>
+              <span>Login</span>
               <PixelArrow className="login-pixel-arrow" />
             </button>
           </form>

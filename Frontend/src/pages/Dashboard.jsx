@@ -22,14 +22,14 @@ export default function Dashboard() {
     // "user" turns off transform animations for people who ask for reduced motion.
     <MotionConfig reducedMotion="user">
       {/* login-page brings the login design: color tokens, dotted background,
-          dark-mode grid animation and pixel corners (styles/login*.css). */}
+          dark-mode grid animation and pixel corners (styles/login.css). */}
       <div className={`login-page sd-page ${themeClass}`}>
         <AuthBackdrop />
         <DashboardHeader student={student} isLightMode={isLightMode} onToggleTheme={toggleTheme} />
 
         <motion.section
           className="sd-container sd-welcome"
-          variants={stagger(0.15, 0.09)}
+          variants={stagger(0, 0.04)}
           initial="hidden"
           animate="show"
         >
@@ -39,7 +39,7 @@ export default function Dashboard() {
             Ready to sharpen your clinical judgment? Choose a scenario to begin.
           </motion.p>
 
-          <motion.div className="sd-summary" variants={stagger(0.05, 0.12)}>
+          <motion.div className="sd-summary" variants={stagger(0, 0.05)}>
             <ProgressCard student={student} />
             <AchievementCard achievement={student.nextAchievement} />
           </motion.div>
@@ -51,7 +51,7 @@ export default function Dashboard() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.35 }}
           >
             <div className="sd-container">
               <motion.h2
@@ -60,7 +60,7 @@ export default function Dashboard() {
                 initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.35 }}
               >
                 Scenario Catalog
               </motion.h2>
@@ -70,7 +70,7 @@ export default function Dashboard() {
 
           <motion.div
             className="sd-container sd-domain-grid"
-            variants={stagger(0.05, 0.08)}
+            variants={stagger()}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.15 }}

@@ -2,7 +2,7 @@
    Student dashboard  (pages/Dashboard.jsx, components/dashboard/*)
 
    Built on the login design: the page root also has the
-   .login-page class, so it inherits from styles/login*.css:
+   .login-page class, so it inherits from styles/login.css:
      - color tokens  --lg-*  (light and dark mode)
      - dotted background and dark-mode grid / scan animation
      - --px-clip      stepped pixel corners for buttons
@@ -298,6 +298,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   padding: 9px 12px;
   border-radius: 0;
   clip-path: var(--px-clip);

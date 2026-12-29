@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Award, Camera, ChevronDown, House, LayoutGrid, LogOut } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profileMenu } from '../../data/dashboard.js';
+import useLogout from '../../hooks/useLogout.js';
 import Avatar from './Avatar.jsx';
 import { EASE_OUT, fadeDown } from './motion.js';
 import PhotoEditor from './photo/PhotoEditor.jsx';
@@ -83,6 +84,8 @@ export default function ProfileMenu({ student }) {
   const [editorHost, setEditorHost] = useState(null);
   const { photo, isCustom, save, reset } = useProfilePhoto(student.avatar);
 
+  const logout = useLogout();
+
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
@@ -137,7 +140,10 @@ export default function ProfileMenu({ student }) {
   }
 
   // Handlers for menu items that have an `action` (data/dashboard.js).
-  const menuActions = { editPhoto: openEditor };
+  const menuActions = {
+    editPhoto: openEditor,
+    logout: () => { close({ returnFocus: true }); logout(); },
+  };
 
   function handleSelect(item) {
     if (item.action) menuActions[item.action]?.();

@@ -1,31 +1,32 @@
 import { useState } from 'react';
 import { CENTER_CROP } from './photoCrop.js';
 
-const STORAGE_KEY = 'ml-profile-photo';
+const STUDENT_KEY = 'ml-profile-photo';
 
-function readStoredPhoto() {
+function readStoredPhoto(storageKey) {
   try {
-    return localStorage.getItem(STORAGE_KEY);
+    return localStorage.getItem(storageKey);
   } catch {
     return null; // storage blocked, e.g. some private browsing modes
   }
 }
 
-export default function useProfilePhoto(defaultPhoto) {
-  const [stored, setStored] = useState(readStoredPhoto);
+/* `storageKey` is where the photo is saved, so different accounts can keep their own. */
+export default function useProfilePhoto(defaultPhoto, storageKey = STUDENT_KEY) {
+  const [stored, setStored] = useState(() => readStoredPhoto(storageKey));
 
   // Saved photos are already cropped to a square, so they need no extra crop.
   const photo = stored ? { src: stored, crop: CENTER_CROP } : defaultPhoto;
 
   /* Throws if the browser can't store it (storage full or blocked). */
   function save(dataUrl) {
-    localStorage.setItem(STORAGE_KEY, dataUrl);
+    localStorage.setItem(storageKey, dataUrl);
     setStored(dataUrl);
   }
 
   function reset() {
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(storageKey);
     } catch {
       // Nothing stored to remove.
     }

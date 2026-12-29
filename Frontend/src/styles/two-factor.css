@@ -2,7 +2,7 @@
 
 /* Content of the 2FA pop-up; the dialog, top bar and header come from auth-modal.css. */
 .tfa { display: grid; gap: clamp(12px, 2vh, 18px); }
-.tfa-body { display: grid; gap: clamp(12px, 2vh, 18px); animation: signup-panel-in .32s steps(4) both; }
+.tfa-body { display: grid; gap: clamp(12px, 2vh, 18px); animation: signup-panel-in .2s cubic-bezier(.22, 1, .36, 1) both; }
 
 /* ---------- Back link ---------- */
 .tfa-back {

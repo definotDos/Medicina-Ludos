@@ -4,12 +4,12 @@ import { ArrowLeft, KeyRound, ShieldCheck } from 'lucide-react';
 import PixelArrow from '../PixelArrow.jsx';
 import AuthModal from './AuthModal.jsx';
 import { Field, FieldError } from './AuthShared.jsx';
+import { FAKE_REQUEST_MS } from './authUtils.js';
 
 /* ---------- Constants ---------- */
 
 const CODE_LENGTH = 6;
 const EMPTY_CODE = Array(CODE_LENGTH).fill('');
-const VERIFY_DELAY_MS = 800; // fake network delay so the loading state is visible
 const BACKUP_PATTERN = /^[A-Z0-9]{4}-?[A-Z0-9]{4}$/i;
 
 const METHOD_LINKS = {
@@ -214,7 +214,7 @@ export default function TwoFactorModal({ email, onBack, onVerified }) {
     setError('');
     setVerifying(true);
     // TODO: verify the code with the backend and only continue when it is valid.
-    verifyTimer.current = setTimeout(() => onVerified({ method }), VERIFY_DELAY_MS);
+    verifyTimer.current = setTimeout(() => onVerified({ method }), FAKE_REQUEST_MS);
   }
 
   return (
