@@ -17,6 +17,7 @@ export const AdminLayout = lazyPage(() => import('../layouts/AdminLayout.jsx'));
 export const AdminDashboard = lazyPage(() => import('./admin/AdminDashboard.jsx'));
 export const AdminPlaceholder = lazyPage(() => import('./admin/AdminPlaceholder.jsx'));
 export const AdminSettings = lazyPage(() => import('./admin/AdminSettings.jsx'));
+export const AdminSystem = lazyPage(() => import('./admin/AdminSystem.jsx'));
 
 export function preloadPages() {
   // A failed preload is not a problem: the page is requested again when it is opened.

@@ -1,0 +1,90 @@
+/* =========================================================
+   System Management  (pages/admin/AdminSystem.jsx, components/admin/system/*)
+   Colors, text sizes and shared pieces (.ad-card, .ad-setting, .ad-button)
+   come from admin-dashboard.css.
+   ========================================================= */
+
+.ad-shell {
+  --ad-error: #b3202e;
+  --ad-error-tint: #fbdfe1;
+}
+.ad-shell.is-dark-mode {
+  --ad-error: #ff9ea6;
+  --ad-error-tint: #4a2029;
+}
+
+.ad-system { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ad-gap); padding-bottom: 88px; } /* room for the back-to-top button */
+/* A box inside a section card */
+.ad-system-tile { min-width: 0; padding: 16px 18px 18px; border: 1px solid var(--ad-tile-line); border-radius: 14px; background: var(--ad-tile); }
+
+/* ---------- Status and health ---------- */
+.ad-status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.ad-status { display: flex; align-items: center; gap: 16px; }
+.ad-status .ad-stat-icon { flex: none; }
+.ad-status > div { min-width: 0; }
+.ad-status h3 { font-size: var(--fs-md); line-height: 1.1; }
+.ad-status-value { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: var(--fs-xl); line-height: 1.1; }
+.ad-status-detail { margin-top: 4px; color: var(--ad-muted); font-size: var(--fs-sm); line-height: 1.1; }
+.ad-dot.is-ok { background: #10b981; }
+.ad-dot.is-down { background: #dc2f3c; }
+.ad-dot:is(.is-checking, .is-unknown) { background: #d9930d; }
+.ad-spin { animation: ad-spin 1s linear infinite; }
+@keyframes ad-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Configuration ---------- */
+.ad-config-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.ad-config-title { display: flex; align-items: center; gap: 12px; font-size: var(--fs-lg); line-height: 1.1; }
+.ad-config-title svg { flex: none; color: var(--ad-teal); }
+.ad-system-tile .ad-setting { border-color: var(--ad-tile-line); }
+.ad-system-tile .ad-range { background: var(--ad-card); }
+.ad-setting.is-stacked { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ad-field-label { font-size: var(--fs-md); }
+.ad-input { width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ad-switch-edge); border-radius: 12px; background: var(--ad-card); }
+.ad-input[aria-invalid='true'] { border-color: var(--ad-error); }
+.ad-setting .ad-field-error { color: var(--ad-error); }
+.ad-shell textarea:focus-visible { outline: 3px solid #14b8a6; outline-offset: 2px; }
+
+.ad-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ad-chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px; border: 1px solid var(--ad-switch-edge); border-radius: 20px; background: var(--ad-card); font-size: var(--fs-sm); }
+.ad-chips button:hover { background: var(--ad-hover); }
+.ad-chips button[aria-pressed='true'] { border-color: var(--ad-solid); color: #fff; background: var(--ad-solid); }
+/* Too wide to share a line with the text */
+.ad-setting:has(.ad-chips) { flex-direction: column; align-items: stretch; }
+
+.ad-pill { display: inline-block; flex: none; padding: 4px 12px; border-radius: 14px; background: var(--ad-line); font-size: var(--fs-sm); line-height: 1.1; }
+.ad-pill.is-ok { color: var(--ad-link); background: var(--ad-tint); }
+.ad-pill.is-error { color: var(--ad-error); background: var(--ad-error-tint); }
+
+.ad-template-form { display: grid; gap: 10px; }
+.ad-template-form textarea { resize: vertical; }
+.ad-template-form p { color: var(--ad-muted); font-size: var(--fs-sm); }
+.ad-template-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+/* ---------- Logs and save ---------- */
+.ad-logs { width: 100%; margin-top: 16px; border-collapse: collapse; text-align: left; }
+.ad-logs th { padding: 8px 12px; color: var(--ad-muted); font-size: var(--fs-sm); }
+.ad-logs td { padding: 12px; border-top: 1px solid var(--ad-line); overflow-wrap: anywhere; }
+.ad-logs :is(td, th):not(:first-child) { white-space: nowrap; }
+.ad-logs-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 16px; border-top: 1px solid var(--ad-line); }
+.ad-save { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-left: auto; }
+.ad-save p { color: var(--ad-muted); font-size: var(--fs-sm); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .ad-status-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .ad-config-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* Each log becomes a small block: event on top, the rest on one line below */
+@media (max-width: 640px) {
+  .ad-logs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ad-logs tr { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding: 12px 0; border-top: 1px solid var(--ad-line); }
+  .ad-logs td { padding: 0; border: 0; }
+  .ad-logs td:first-child { flex: 1 0 100%; }
+  .ad-logs td:not(:first-child) { color: var(--ad-muted); font-size: var(--fs-sm); }
+  .ad-save { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-spin { animation: none; }
+}

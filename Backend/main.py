@@ -1,5 +1,7 @@
 import json
 import os
+import time
+from http.client import HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -38,6 +40,22 @@ def supabase_setting(name, legacy_name):
     return os.getenv(name) or os.getenv(legacy_name, "")
 
 
+def database_status():
+    """Ask Supabase whether its API is connected to the Postgres database."""
+    supabase_url = supabase_setting("SUPABASE_URL", "VITE_SUPABASE_URL").rstrip("/")
+    anon_key = supabase_setting("SUPABASE_ANON_KEY", "VITE_SUPABASE_PUBLISHABLE_KEY")
+    if not supabase_url or not anon_key:
+        return {"connected": False, "reason": "not_configured"}
+    request = Request(f"{supabase_url}/rest-admin/v1/ready", headers={"apikey": anon_key})
+    started = time.monotonic()
+    try:
+        with urlopen(request, timeout=8) as response:
+            response.read()
+    except (OSError, HTTPException, ValueError):
+        return {"connected": False, "reason": "unreachable"}
+    return {"connected": True, "latencyMs": round((time.monotonic() - started) * 1000)}
+
+
 class ApiHandler(BaseHTTPRequestHandler):
     def _send_json(self, status, payload):
         body = json.dumps(payload).encode("utf-8")
@@ -55,6 +73,9 @@ class ApiHandler(BaseHTTPRequestHandler):
                 and supabase_setting("SUPABASE_ANON_KEY", "VITE_SUPABASE_PUBLISHABLE_KEY")
             )
             self._send_json(200, {"ok": True, "supabaseConfigured": configured})
+            return
+        if self.path == "/api/health/database":
+            self._send_json(200, database_status())
             return
         self._send_json(404, {"error": "Endpoint not found."})
 

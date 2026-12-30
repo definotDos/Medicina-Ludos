@@ -1,4 +1,6 @@
-/* Building blocks for the settings page. */
+import { Check, Plus } from 'lucide-react';
+
+/* Building blocks for the settings and system pages. */
 
 /* One setting: name and explanation on the left, its control on the right. */
 export function SettingRow({ title, detail, children }) {
@@ -20,6 +22,22 @@ export function ChoiceGroup({ label, options, value, onChange }) {
       {options.map(({ value: option, label: text, icon: Icon }) => (
         <button key={option} type="button" aria-pressed={option === value} onClick={() => onChange(option)}>
           {Icon && <Icon size={18} aria-hidden="true" />} {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* Turn any number of options on or off. `values` lists the ones that are on. */
+export function MultiChoice({ label, options, values, onChange }) {
+  const toggle = (option) => onChange(
+    values.includes(option) ? values.filter((value) => value !== option) : [...values, option],
+  );
+  return (
+    <div className="ad-chips" role="group" aria-label={label}>
+      {options.map(({ value, label: text }) => (
+        <button key={value} type="button" aria-pressed={values.includes(value)} onClick={() => toggle(value)}>
+          {values.includes(value) ? <Check size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />} {text}
         </button>
       ))}
     </div>

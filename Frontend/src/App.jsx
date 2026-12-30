@@ -8,7 +8,7 @@ import ScenarioSelection from './pages/ScenarioSelection.jsx';
 import SimulationGame from './pages/SimulationGame.jsx';
 import ResultsPage from './pages/ResultsPage.jsx';
 import {
-  AdminDashboard, AdminLayout, AdminPlaceholder, AdminSettings, Dashboard, SignupPage, preloadPages,
+  AdminDashboard, AdminLayout, AdminPlaceholder, AdminSettings, AdminSystem, Dashboard, SignupPage, preloadPages,
 } from './pages/lazyPages.js';
 import LoginProvider from './components/login/LoginProvider.jsx';
 import LogoutProvider from './components/logout/LogoutProvider.jsx';
@@ -33,7 +33,7 @@ export default function App() {
                 <Route index element={<AdminDashboard />} />
                 <Route path="users" element={<AdminPlaceholder title="Users Management" />} />
                 <Route path="content" element={<AdminPlaceholder title="Content Management" />} />
-                <Route path="system" element={<AdminPlaceholder title="System Management" />} />
+                <Route path="system" element={<AdminSystem />} />
                 <Route path="settings" element={<AdminSettings />} />
                 <Route path="reports" element={<AdminPlaceholder title="Reports" />} />
               </Route>
