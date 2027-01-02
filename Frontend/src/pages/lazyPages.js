@@ -24,6 +24,7 @@ export const ValidatorQueue = lazyPage(() => import('./validator/ValidatorQueue.
 export const ValidatorProfile = lazyPage(() => import('./validator/ValidatorProfile.jsx'));
 export const ValidatorSettings = lazyPage(() => import('./validator/ValidatorSettings.jsx'));
 export const ValidatorHistory = lazyPage(() => import('./validator/ValidatorHistory.jsx'));
+export const ScenarioRecord = lazyPage(() => import('./validator/ScenarioRecord.jsx'));
 export const ScenarioReview = lazyPage(() => import('./validator/ScenarioReview.jsx'));
 
 export function preloadPages() {

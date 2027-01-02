@@ -20,10 +20,12 @@ export default function ValidatorLayout() {
   const profilePhoto = useProfilePhoto(validator.photo, 'ml-validator-photo');
 
   // Every page opens at its top, even when the previous one was scrolled down.
-  const { pathname } = useLocation();
+  // Except "Back to Review queue": ValidatorDashboard.jsx scrolls to the table then.
+  const { pathname, state } = useLocation();
+  const showQueue = Boolean(state?.showQueue);
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname]);
+    if (!showQueue) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, showQueue]);
 
   return (
     <MotionConfig reducedMotion={settings.animations ? 'user' : 'always'}>

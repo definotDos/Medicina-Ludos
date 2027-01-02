@@ -1,66 +1,90 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useOutletContext, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useOutletContext, useParams } from 'react-router-dom';
 import ValidatorHeading from '../../components/validator/ValidatorHeading.jsx';
 import ClinicalChecklist from '../../components/validator/review/ClinicalChecklist.jsx';
 import ReviewDecision from '../../components/validator/review/ReviewDecision.jsx';
 import ReviewHeader from '../../components/validator/review/ReviewHeader.jsx';
-import ScenarioBrief from '../../components/validator/review/ScenarioBrief.jsx';
-import ScenarioSteps from '../../components/validator/review/ScenarioSteps.jsx';
-import { CLINICAL_CHECKS } from '../../data/validator.js';
+import RevisionRequest from '../../components/validator/review/RevisionRequest.jsx';
+import ScenarioContent from '../../components/validator/review/ScenarioContent.jsx';
+import { CLINICAL_CHECKS, recordPath } from '../../data/validator.js';
 
-const ALL_CHECKS = CLINICAL_CHECKS.map((check) => check.id);
+const SAVE_FAILED = 'This browser blocked saving. Your decision was not recorded.';
 
-function ReviewWorkspace({ scenario, decide }) {
-  const { id, title, status, notes, content } = scenario;
-  const isApproved = status === 'validated';
-  const [ticked, setTicked] = useState([]);
-  // An approved scenario has passed every check.
-  const checked = isApproved ? ALL_CHECKS : ticked;
-  const canApprove = Boolean(content) && !isApproved && checked.length === ALL_CHECKS.length;
+/* The page's breadcrumb and description at each step of a review. */
+const STEPS = {
+  inspect: { title: 'Approval ready', detail: 'Check the nursing steps, answer choices, and feedback before approving this scenario.' },
+  ready: { title: 'Approval ready', detail: 'All clinical checks are complete. Approve this version to make it playable.' },
+  revision: { title: 'Request revision', detail: 'Send actionable feedback so the author can revise and resubmit this version.' },
+};
+
+/*
+ * Reviewing one pending scenario:
+ *   inspect -> ready (every check ticked) -> approve -> record
+ *   inspect or ready -> revision (confirm the notes) -> send -> record
+ * `fromQueueMenu`: opened with "Review queue" in the menu, so the breadcrumb says that at first.
+ * `onDecide` saves the decision and opens the record, or returns false if saving failed.
+ */
+function ReviewWorkspace({ scenario, fromQueueMenu, onDecide }) {
+  const { title, content } = scenario;
+  const [checked, setChecked] = useState([]);
+  const [notes, setNotes] = useState('');
+  const [isRequesting, setIsRequesting] = useState(false);
+  const [error, setError] = useState('');
+  const canApprove = Boolean(content) && checked.length === CLINICAL_CHECKS.length;
+
+  let step = STEPS.inspect;
+  if (isRequesting) step = STEPS.revision;
+  else if (canApprove) step = STEPS.ready;
+  const heading = step === STEPS.inspect && fromQueueMenu ? 'Review queue' : step.title;
 
   useEffect(() => {
     document.title = `${title} · Medicina Ludus`;
   }, [title]);
 
   function toggleCheck(checkId) {
-    setTicked((current) => (
+    setChecked((current) => (
       current.includes(checkId) ? current.filter((item) => item !== checkId) : [...current, checkId]
     ));
   }
 
-  function requestRevision(newNotes) {
-    const saved = decide(id, 'revision', newNotes);
-    if (saved) setTicked([]); // the revised version needs a fresh check
-    return saved;
+  /* Opens or closes the revision request. Notes and checks are kept. */
+  function showRequest(isOpen) {
+    setIsRequesting(isOpen);
+    setError('');
+  }
+
+  function submit(status, newNotes) {
+    if (!onDecide(status, newNotes)) setError(SAVE_FAILED);
   }
 
   return (
     <div className="vd-page">
-      <ValidatorHeading current="Scenario inspection" />
-      <ReviewHeader scenario={scenario} />
+      <ValidatorHeading current={heading} />
+      <ReviewHeader scenario={scenario} detail={step.detail} />
       <div className="vd-review-grid">
+        <div className="vd-review-column"><ScenarioContent content={content} /></div>
         <div className="vd-review-column">
-          {content ? (
-            <>
-              <ScenarioBrief content={content} />
-              <ScenarioSteps steps={content.steps} decision={content.decision} />
-            </>
+          {isRequesting ? (
+            <RevisionRequest
+              notes={notes}
+              onNotesChange={setNotes}
+              error={error}
+              onSend={() => submit('revision', notes.trim())}
+              onCancel={() => showRequest(false)}
+            />
           ) : (
-            <section className="vd-card vd-panel">
-              <h2 className="vd-pixel">No content to inspect yet</h2>
-              <p className="vd-panel-text">The brief, steps, and choices for this scenario have not been added.</p>
-            </section>
+            <>
+              <ClinicalChecklist checked={checked} disabled={!content} onToggle={toggleCheck} />
+              <ReviewDecision
+                notes={notes}
+                onNotesChange={setNotes}
+                canApprove={canApprove}
+                error={error}
+                onApprove={() => submit('validated')}
+                onRequestRevision={() => showRequest(true)}
+              />
+            </>
           )}
-        </div>
-        <div className="vd-review-column">
-          <ClinicalChecklist checked={checked} disabled={isApproved || !content} onToggle={toggleCheck} />
-          <ReviewDecision
-            savedNotes={notes}
-            isApproved={isApproved}
-            canApprove={canApprove}
-            onApprove={() => decide(id, 'validated')}
-            onRequestRevision={requestRevision}
-          />
         </div>
       </div>
     </div>
@@ -69,10 +93,22 @@ function ReviewWorkspace({ scenario, decide }) {
 
 export default function ScenarioReview() {
   const { scenarioId } = useParams();
+  const { state } = useLocation();
   const { scenarios, decide } = useOutletContext();
+  const [decidedId, setDecidedId] = useState(null); // the scenario decided just now
   const scenario = scenarios.find((item) => item.id === scenarioId);
 
-  if (!scenario) return <Navigate to="/validator/queue" replace />;
+  function handleDecide(status, notes) {
+    const saved = decide(scenarioId, status, notes);
+    if (saved) setDecidedId(scenarioId);
+    return saved;
+  }
+
+  if (!scenario) return <Navigate to="/validator" replace />;
+  // Decided, now or earlier: nothing left to review until the author submits a new version.
+  if (scenario.status !== 'pending') {
+    return <Navigate to={recordPath(scenario)} state={{ fromHistory: state?.fromHistory, justDecided: decidedId === scenarioId }} replace />;
+  }
   // The key gives each scenario its own empty checklist and notes.
-  return <ReviewWorkspace key={scenario.id} scenario={scenario} decide={decide} />;
+  return <ReviewWorkspace key={scenario.id} scenario={scenario} fromQueueMenu={Boolean(state?.fromQueueMenu)} onDecide={handleDecide} />;
 }

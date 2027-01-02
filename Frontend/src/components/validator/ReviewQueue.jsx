@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { QUEUE_FILTERS } from '../../data/validator.js';
+import { QUEUE_FILTERS, findNextPending, findStatus } from '../../data/validator.js';
 import ScenarioPanel from './ScenarioPanel.jsx';
 
 /* Every scenario, with filters by review status. */
@@ -16,8 +16,9 @@ export default function ReviewQueue({ scenarios, defaultFilter }) {
       statusHeading="Review status"
       emptyText="No scenarios with this status."
       summary={(count) => `Showing ${count} of ${scenarios.length} scenarios`}
-      // The first pending scenario is highlighted as the one to review next.
-      nextId={scenarios.find((scenario) => scenario.status === 'pending')?.id}
+      searchScope={filter === 'all' ? 'across all review statuses' : `in “${findStatus(filter).label}”`}
+      onSearch={() => setFilter('all')} // a search looks through every status; filters can narrow it after
+      nextId={findNextPending(scenarios)?.id}
     >
       <div className="vd-filters" role="group" aria-label="Filter by review status">
         {QUEUE_FILTERS.map(({ id, label }) => (

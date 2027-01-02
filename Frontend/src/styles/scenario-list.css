@@ -1,0 +1,150 @@
+/* =========================================================
+   Scenario list  (pages/ScenarioSelection.jsx, components/scenarios/*)
+
+   Uses the student dashboard design (.sd-*) and its color tokens.
+   Classes that only this page needs start with "sc-".
+   ========================================================= */
+
+.sc-page {
+  /* Chunky stepped corners: 4px blocks, twice the size of --px-clip */
+  --sc-clip: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+/* These crosses would sit right behind the page title. */
+.sc-page :is(.login-cross-lg, .login-cross-sm) { display: none; }
+
+.sc-content { padding-top: clamp(24px, 4vh, 44px); }
+
+.sc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  color: var(--lg-ink-2);
+  font-size: 22px;
+  line-height: 1;
+  text-decoration: none;
+}
+.sc-back:hover { color: var(--lg-ink); }
+
+/* ---------- Domain filters ---------- */
+.sc-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 32px; }
+.sc-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 11px;
+  clip-path: var(--px-clip);
+  background: var(--lg-card);
+  color: var(--lg-ink);
+  font-size: 19px;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 2px var(--lg-field-border), inset 0 -4px 0 var(--lg-field-border);
+}
+.sc-filter:hover { background: rgba(32, 187, 168, .16); color: var(--lg-ink); }
+.sc-filter.is-active {
+  background: var(--lg-navy);
+  color: var(--sd-on-button);
+  box-shadow: inset 0 -4px 0 var(--lg-shadow-edge);
+}
+.sc-filter.is-empty:not(.is-active) { color: var(--lg-ink-2); }
+.sc-filter-count { opacity: .75; }
+
+.sc-back:focus-visible { outline: 2px dashed var(--lg-accent); outline-offset: 4px; }
+/* clip-path hides outer outlines, so this one sits inside. */
+.sc-filter:focus-visible { outline: 2px dashed currentColor; outline-offset: -6px; }
+
+/* ---------- List ---------- */
+.sc-list { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+
+.sc-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 270px auto;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 24px;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .22));
+}
+/* Pixel frame: the border color, then the card face on top of it */
+.sc-row::before,
+.sc-row::after { content: ''; position: absolute; z-index: -1; clip-path: var(--sc-clip); }
+.sc-row::before { inset: 0; background: var(--lg-card-border); }
+.sc-row::after { inset: 3px; background: var(--sd-solid); }
+.sc-row:is(:hover, :focus-within)::before { background: var(--lg-accent); }
+
+.sc-portrait { width: 112px; height: 112px; padding: 4px; clip-path: var(--sc-clip); background: var(--lg-teal-edge); }
+.sc-portrait > div { position: relative; height: 100%; overflow: hidden; clip-path: var(--sc-clip); }
+
+.sc-row-domain { margin: 0; color: var(--lg-teal); font-size: 18px; letter-spacing: .04em; line-height: 1; }
+.sc-row-body h2 { margin: 8px 0 0; color: var(--lg-ink); font-size: 32px; line-height: 1; }
+.sc-row-text { margin: 8px 0 0; color: var(--lg-ink-2); font-size: 19px; line-height: 1.25; }
+
+.sc-facts { display: grid; grid-template-columns: 150px 1fr; gap: 14px 20px; margin: 0; line-height: 1; }
+.sc-facts dt { color: var(--lg-ink-2); font-size: 16px; }
+.sc-facts dd { margin: 5px 0 0; color: var(--lg-ink); font-size: 20px; }
+
+.sc-level { display: inline-flex; gap: 3px; margin-left: 8px; }
+.sc-level i { width: 7px; height: 13px; background: var(--lg-field-border); }
+.sc-level i.is-on { background: var(--lg-accent); }
+
+/* Pixel Play button: dark outline, bright face, light top edge and dark bottom edge */
+.sc-play {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 156px;
+  padding: 18px 24px 24px;
+  clip-path: var(--sc-clip);
+  background: #0e4740;
+  color: #062421;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: .06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform .1s steps(2);
+}
+.sc-play::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  clip-path: var(--px-clip);
+  background: #5adcc4;
+  box-shadow: inset 0 4px 0 #b9f7ea, inset 0 -8px 0 #27988a;
+}
+.sc-play:hover { color: #062421; transform: translateY(-2px); }
+.sc-play:hover::before { background: #86ecda; }
+.sc-play:active { padding: 22px 24px 20px; transform: translateY(2px); }
+.sc-play:active::before { box-shadow: inset 0 4px 0 #27988a; }
+.sc-play:focus-visible { outline: 2px dashed #062421; outline-offset: -10px; }
+.sc-play-icon { width: 24px; height: 27px; }
+
+.sc-empty { padding: 30px; border-radius: 22px; }
+.sc-empty h2 { margin: 0; color: var(--lg-ink); font-size: 30px; line-height: 1; }
+.sc-empty p { margin: 8px 0 20px; color: var(--lg-ink-2); font-size: 20px; }
+
+@media (max-width: 1100px) {
+  .sc-row { grid-template-columns: 112px minmax(0, 1fr) auto; gap: 20px 24px; }
+  .sc-facts { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+}
+@media (max-width: 640px) {
+  .sc-row { grid-template-columns: 86px minmax(0, 1fr); gap: 18px 16px; padding: 18px; }
+  .sc-portrait { width: 86px; height: 86px; }
+  .sc-row-body h2 { font-size: 28px; }
+  .sc-facts { grid-template-columns: repeat(2, 1fr); }
+  .sc-play { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-play { transition: none; }
+}

@@ -1,38 +1,58 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Cross } from 'lucide-react';
-import scenarios from '../data/scenarios.js';
+import CaseResults from '../components/simulation/CaseResults.jsx';
+import DecisionFeedback from '../components/simulation/DecisionFeedback.jsx';
+import PatientScreen from '../components/simulation/PatientScreen.jsx';
+import ResponsePanel from '../components/simulation/ResponsePanel.jsx';
+import SimulationHeader from '../components/simulation/SimulationHeader.jsx';
+import StageProgress from '../components/simulation/StageProgress.jsx';
+import VitalsScreen from '../components/simulation/VitalsScreen.jsx';
+import simulationCases from '../data/simulationCases.js';
+import useCaseRun from '../hooks/useCaseRun.js';
+import useStillMode from '../hooks/useStillMode.js';
+
+function CaseConsole({ caseFile }) {
+  const { patient, steps, bed } = caseFile;
+  const caseRun = useCaseRun(steps);
+  const still = useStillMode();
+  const [scanlines, setScanlines] = useState(true);
+
+  return (
+    <div className={`sim-page${still ? ' is-still' : ''}${scanlines ? ' has-scanlines' : ''}`}>
+      <SimulationHeader earned={caseRun.earned} />
+      <div className="sim-console">
+        <div className="sim-case">
+          <div>
+            <h1>{caseFile.title}</h1>
+            <p><span className="sim-domain">{caseFile.domain}</span> <span className="sim-case-number">Case {caseFile.number}.</span> {caseFile.brief}</p>
+          </div>
+          <StageProgress step={caseRun.step} done={caseRun.done} />
+        </div>
+        <div className="sim-screens">
+          <PatientScreen patient={patient} bed={bed} now={caseRun.now} still={still} />
+          <VitalsScreen vitals={caseRun.now.vitals} still={still} scanlines={scanlines} onToggleScanlines={() => setScanlines(!scanlines)} />
+        </div>
+        {caseRun.done
+          ? <CaseResults results={caseRun.results} earned={caseRun.earned} patient={patient} onRestart={caseRun.restart} />
+          : <ResponsePanel run={caseRun} name={patient.name} />}
+      </div>
+      {caseRun.answered !== null && <DecisionFeedback caseFile={caseFile} run={caseRun} />}
+    </div>
+  );
+}
 
 export default function SimulationGame() {
   const { scenarioId } = useParams();
-  const scenario = scenarios.find((item) => item.id === scenarioId);
+  const caseFile = Object.hasOwn(simulationCases, scenarioId) ? simulationCases[scenarioId] : null;
 
-  if (!scenario) return <section className="scenario-screen"><div className="scenario-panel scenario-missing"><h1>Scenario not found</h1><Link to="/scenarios">Back to scenarios</Link></div></section>;
-
-  return (
-    <section className="scenario-screen">
-      <div className="scenario-panel">
-        <header className="scenario-header">
-          <span className="scenario-status"><i /> LIVE SCENARIO</span>
-          <div className="scenario-dots" aria-hidden="true"><i /><i /><i /></div>
-        </header>
-        <div className="scenario-art">
-          <img src="/assets/characters/patient-ui.webp" alt="Patient resting in a hospital bed with an IV and bedside table" />
-          <aside className="vitals-card" aria-label="Patient monitor: heart rate 82 beats per minute, blood pressure 120 over 80, oxygen saturation 98 percent">
-            <span className="vitals-title">PATIENT MONITOR</span>
-            <svg className="vitals-wave" viewBox="0 0 140 24" role="presentation"><path d="M1 14h35l8-1 7-10 7 18 8-14 7 7h66" /></svg>
-            <b>HR <strong>82 bpm</strong></b>
-            <b>BP <strong>120/80</strong></b>
-            <b>SpO2 <strong>98%</strong></b>
-          </aside>
-        </div>
-        <div className="scenario-objective">
-          <div className="scenario-objective-icon"><Cross size={24} strokeWidth={4} /></div>
-          <div className="scenario-objective-copy">
-            <span>SCENARIO OBJECTIVE</span>
-            <h1>Patient assessment <b>·</b> {scenario.title === 'Medication Safety' ? 'Medication safety' : scenario.title}</h1>
-          </div>
-        </div>
+  if (!caseFile) {
+    return (
+      <div className="sim-page is-missing">
+        <h1>Case not found</h1>
+        <p>This case may have been moved or removed.</p>
+        <Link className="sim-button" to="/scenarios">Choose another case</Link>
       </div>
-    </section>
-  );
+    );
+  }
+  return <CaseConsole key={scenarioId} caseFile={caseFile} />;
 }

@@ -18,7 +18,7 @@ export const teamMembers = [
     position: 'Frontend Developer',
     photo: '/assets/characters/Profile.jpg',
     motto: 'More Of Him, Less Of Me',
-    email: '',
+    email: 'dosramos2004@gmail.com',
   },
   {
     id: 2,
@@ -32,9 +32,9 @@ export const teamMembers = [
     id: 3,
     name: 'Orjalo, Hazel Joyce',
     position: 'UI/UX Designer',
-    photo: '',
-    motto: '',
-    email: '',
+    photo: '/assets/characters/Profile 3.jpg',
+    motto: 'I Dont Care Enough To Explain.',
+    email: 'hazelorjalo@gmail.com',
   },
   {
     id: 4,

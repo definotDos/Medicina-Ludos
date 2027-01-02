@@ -16,6 +16,7 @@ export default function ReviewHistory({ scenarios }) {
       statusHeading="Latest decision"
       emptyText="No decisions yet. Reviewed scenarios will show up here."
       summary={(count) => `Showing ${count} past ${count === 1 ? 'decision' : 'decisions'}`}
+      searchScope="in past decisions"
       fromHistory
     />
   );

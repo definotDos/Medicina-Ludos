@@ -4,7 +4,7 @@ export default function PageHeader({ label, title, detail, action }) {
     <header className="vd-review-header">
       <div>
         <p className="vd-eyebrow">{label}</p>
-        <h1 className="vd-pixel">{title}</h1>
+        <h1>{title}</h1>
         <p>{detail}</p>
       </div>
       {action}

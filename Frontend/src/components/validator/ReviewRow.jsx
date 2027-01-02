@@ -6,7 +6,7 @@ export default function ReviewRow({ scenario, isNext, fromHistory }) {
   const { id, title, version, domain } = scenario;
   const status = findStatus(scenario.status);
   const VisibilityIcon = status.playable ? Eye : LockKeyhole;
-  const action = fromHistory || status.playable ? 'View' : 'Review';
+  const action = scenario.status === 'pending' ? 'Review' : 'View';
 
   return (
     <tr className={isNext ? 'is-next' : undefined}>

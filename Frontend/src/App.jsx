@@ -9,7 +9,7 @@ import SimulationGame from './pages/SimulationGame.jsx';
 import ResultsPage from './pages/ResultsPage.jsx';
 import {
   AdminDashboard, AdminLayout, AdminPlaceholder, AdminSettings, AdminSystem, Dashboard, SignupPage,
-  ScenarioReview, ValidatorDashboard, ValidatorHistory, ValidatorLayout, ValidatorProfile, ValidatorQueue, ValidatorSettings,
+  ScenarioRecord, ScenarioReview, ValidatorDashboard, ValidatorHistory, ValidatorLayout, ValidatorProfile, ValidatorQueue, ValidatorSettings,
   preloadPages,
 } from './pages/lazyPages.js';
 import LoginProvider from './components/login/LoginProvider.jsx';
@@ -47,6 +47,7 @@ export default function App() {
                 <Route path="profile" element={<ValidatorProfile />} />
                 <Route path="settings" element={<ValidatorSettings />} />
                 <Route path="history" element={<ValidatorHistory />} />
+                <Route path="history/:scenarioId" element={<ScenarioRecord />} />
               </Route>
               <Route element={<MainLayout />}>
                 <Route index element={<LandingPage />} />

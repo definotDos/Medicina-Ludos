@@ -3,7 +3,7 @@ export default function ScenarioSteps({ steps, decision }) {
   return (
     <section className="vd-card vd-panel" aria-labelledby="vd-steps-title">
       <p className="vd-eyebrow">02 &nbsp;/&nbsp; Steps and choices</p>
-      <h2 id="vd-steps-title" className="vd-pixel">Decision point: {decision.title}</h2>
+      <h2 id="vd-steps-title">Decision point: {decision.title}</h2>
       <ol className="vd-steps" aria-label="Nursing steps">
         {steps.map((step, index) => (
           <li key={step} aria-current={index === decision.step ? 'step' : undefined}>{index + 1}. {step}</li>
