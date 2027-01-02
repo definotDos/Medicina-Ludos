@@ -18,6 +18,13 @@ export const AdminDashboard = lazyPage(() => import('./admin/AdminDashboard.jsx'
 export const AdminPlaceholder = lazyPage(() => import('./admin/AdminPlaceholder.jsx'));
 export const AdminSettings = lazyPage(() => import('./admin/AdminSettings.jsx'));
 export const AdminSystem = lazyPage(() => import('./admin/AdminSystem.jsx'));
+export const ValidatorLayout = lazyPage(() => import('../layouts/ValidatorLayout.jsx'));
+export const ValidatorDashboard = lazyPage(() => import('./validator/ValidatorDashboard.jsx'));
+export const ValidatorQueue = lazyPage(() => import('./validator/ValidatorQueue.jsx'));
+export const ValidatorProfile = lazyPage(() => import('./validator/ValidatorProfile.jsx'));
+export const ValidatorSettings = lazyPage(() => import('./validator/ValidatorSettings.jsx'));
+export const ValidatorHistory = lazyPage(() => import('./validator/ValidatorHistory.jsx'));
+export const ScenarioReview = lazyPage(() => import('./validator/ScenarioReview.jsx'));
 
 export function preloadPages() {
   // A failed preload is not a problem: the page is requested again when it is opened.

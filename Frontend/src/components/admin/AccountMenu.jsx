@@ -1,16 +1,16 @@
-import { ChevronDown, House, Settings } from 'lucide-react';
+import { ChevronDown, History, House, Settings, UserRoundPen } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { accountMenu, admin } from '../../data/admin.js';
 import AdminAvatar from './AdminAvatar.jsx';
 import Dropdown from './Dropdown.jsx';
 
-const ICONS = { settings: Settings, home: House };
+const ICONS = { profile: UserRoundPen, settings: Settings, home: House, history: History };
 
 /* Profile chip in the top bar: photo, name and the account dropdown. */
-export default function AccountMenu({ name, photo }) {
+export default function AccountMenu({ workspace, name, photo }) {
   // "Back to Home" is pointless on the dashboard itself, so it only shows on other pages.
-  const onDashboard = useLocation().pathname.replace(/\/+$/, '') === '/admin';
-  const items = accountMenu.filter((item) => !(onDashboard && item.to === '/admin'));
+  const { home, role, accountMenu } = workspace;
+  const onDashboard = useLocation().pathname.replace(/\/+$/, '') === home;
+  const items = accountMenu.filter((item) => !(onDashboard && item.to === home));
 
   const chip = (
     <>
@@ -26,7 +26,7 @@ export default function AccountMenu({ name, photo }) {
         <AdminAvatar photo={photo} className="is-large" />
         <div>
           <p>{name}</p>
-          <small>{admin.role}</small>
+          <small>{role}</small>
         </div>
       </div>
       {items.map(({ label, to, icon }) => {

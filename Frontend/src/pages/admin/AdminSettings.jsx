@@ -1,15 +1,12 @@
 import { useEffect } from 'react';
-import { LayoutDashboard, Moon, RotateCcw, Sun, SunMoon } from 'lucide-react';
+import { LayoutDashboard, RotateCcw } from 'lucide-react';
 import { useOutletContext } from 'react-router-dom';
 import AdminCard from '../../components/admin/AdminCard.jsx';
+import AppearanceCard from '../../components/admin/settings/AppearanceCard.jsx';
 import ProfileSettings from '../../components/admin/settings/ProfileSettings.jsx';
 import { ChoiceGroup, SettingRow, Switch } from '../../components/admin/settings/SettingControls.jsx';
 import { analytics } from '../../data/admin.js';
 
-const THEMES = [
-  { value: 'light', label: 'Light', icon: Sun },
-  { value: 'dark', label: 'Dark', icon: Moon },
-];
 const RANGES = analytics.map(({ id, label }) => ({ value: id, label }));
 
 export default function AdminSettings() {
@@ -40,19 +37,7 @@ export default function AdminSettings() {
       />
 
       <div className="ad-settings-column">
-        <AdminCard icon={<SunMoon size={26} aria-hidden="true" />} title="Appearance">
-          <SettingRow title="Theme" detail="Also used on the home, login and student dashboard pages.">
-            <ChoiceGroup
-              label="Theme"
-              options={THEMES}
-              value={theme.isLightMode ? 'light' : 'dark'}
-              onChange={(value) => { if ((value === 'light') !== theme.isLightMode) theme.toggleTheme(); }}
-            />
-          </SettingRow>
-          <SettingRow title="Animations" detail="Moving background, menus and hover effects.">
-            <Switch label="Animations" checked={settings.animations} onChange={(animations) => update({ animations })} />
-          </SettingRow>
-        </AdminCard>
+        <AppearanceCard theme={theme} animations={settings.animations} onAnimationsChange={(animations) => update({ animations })} />
 
         <AdminCard icon={<LayoutDashboard size={26} aria-hidden="true" />} title="Dashboard">
           <SettingRow title="Analytics range" detail="What the chart shows first.">

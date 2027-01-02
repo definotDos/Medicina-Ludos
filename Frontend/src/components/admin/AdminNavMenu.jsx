@@ -1,13 +1,15 @@
 import { useCallback, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, ChevronRight, House, LogOut, Network, UsersRound } from 'lucide-react';
+import { BookOpen, ChevronRight, ClipboardCheck, History, House, LayoutDashboard, LogOut, Network, UsersRound } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
-import { adminNav } from '../../data/admin.js';
 import useDismiss from '../../hooks/useDismiss.js';
 import useLogout from '../../hooks/useLogout.js';
 import HamburgerButton from './HamburgerButton.jsx';
 
-const NAV_ICONS = { home: House, users: UsersRound, content: BookOpen, system: Network };
+const NAV_ICONS = {
+  home: House, users: UsersRound, content: BookOpen, system: Network,
+  overview: LayoutDashboard, review: ClipboardCheck, history: History,
+};
 
 /* The glass panel springs out of the button and its rows follow one by one. */
 const panelMotion = {
@@ -39,14 +41,14 @@ const logoMotion = {
 };
 
 /* Page links, with a soft glass highlight that glides to the one being pointed at. */
-function NavList({ onNavigate }) {
+function NavList({ items, onNavigate }) {
   const [hover, setHover] = useState({ index: 0, visible: false });
   const hide = () => setHover((current) => ({ ...current, visible: false }));
 
   return (
     <ul className="ad-menu-list" onPointerLeave={hide} onBlur={hide}>
       <li className={`ad-menu-glide${hover.visible ? ' is-visible' : ''}`} style={{ '--index': hover.index }} aria-hidden="true" />
-      {adminNav.map(({ label, to, icon, end }, index) => {
+      {items.map(({ label, to, icon, end }, index) => {
         const Icon = NAV_ICONS[icon];
         const point = () => setHover({ index, visible: true });
         return (
@@ -63,8 +65,9 @@ function NavList({ onNavigate }) {
   );
 }
 
-/* Hamburger button and the navigation that comes out of it. */
-export default function AdminNavMenu() {
+/* Hamburger button and the navigation that comes out of it.
+   `workspace` holds the links, see data/admin.js and data/validator.js. */
+export default function AdminNavMenu({ workspace }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const close = useCallback(() => setOpen(false), []);
@@ -96,7 +99,7 @@ export default function AdminNavMenu() {
           <motion.div id="ad-menu-panel" className="ad-menu-panel" variants={panelMotion} initial="hidden" animate="show" exit="exit">
             <span className="ad-menu-glass" aria-hidden="true" />
             <motion.div variants={rowMotion}>
-              <Link to="/admin" className="ad-brand" onClick={handleNavigate} aria-label="Medicina Ludus admin home">
+              <Link to={workspace.home} className="ad-brand" onClick={handleNavigate} aria-label={workspace.homeLabel}>
                 <motion.img src="/assets/characters/LOGO.svg" alt="" variants={logoMotion} />
                 <span>MEDICINA<br />LUDUS</span>
               </Link>
@@ -104,7 +107,7 @@ export default function AdminNavMenu() {
 
             <motion.p className="ad-menu-title" id="ad-menu-title" variants={rowMotion}>Main navigation</motion.p>
             <nav aria-labelledby="ad-menu-title">
-              <NavList onNavigate={handleNavigate} />
+              <NavList items={workspace.nav} onNavigate={handleNavigate} />
             </nav>
 
             <motion.div variants={rowMotion}>

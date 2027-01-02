@@ -83,3 +83,15 @@ export const roles = [
   { id: 'students', label: 'Students', percent: 72, color: 'var(--ad-students)' },
   { id: 'validators', label: 'Validators', percent: 28, color: 'var(--ad-validators)' },
 ];
+
+/* Everything the shared top bar and navigation menu need (components/admin/AdminTopbar.jsx). */
+export const adminWorkspace = {
+  home: '/admin',
+  homeLabel: 'Medicina Ludus admin home',
+  role: admin.role,
+  nav: adminNav,
+  accountMenu,
+  notifications,
+  searchLabel: 'Search admin pages',
+  searchItems: [...adminNav, ...quickActions, ...accountMenu.filter((item) => item.icon === 'settings')],
+};

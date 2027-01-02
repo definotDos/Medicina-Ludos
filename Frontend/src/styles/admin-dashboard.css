@@ -552,7 +552,7 @@
 .ad-name-form p { display: flex; align-items: center; gap: 6px; color: var(--ad-muted); font-size: var(--fs-sm); }
 
 /* Holds the photo editor's colors only: undo the full-page look of .login-page */
-.ad-editor-host.login-page { position: static; isolation: auto; min-height: 0; padding: 0; overflow: visible; background: none; }
+.ad-editor-host.login-page { position: static; text-align: left; isolation: auto; min-height: 0; padding: 0; overflow: visible; background: none; }
 .ad-editor-host.login-page::before, .ad-editor-host.login-page::after { display: none; }
 
 .ad-placeholder { padding: 48px 28px; }

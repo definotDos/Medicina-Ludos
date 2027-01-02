@@ -2,10 +2,10 @@ import { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Outlet, useLocation } from 'react-router-dom';
 import BackToTop from '../components/BackToTop.jsx';
+import AdminBackdrop from '../components/admin/AdminBackdrop.jsx';
 import AdminTopbar from '../components/admin/AdminTopbar.jsx';
-import { AuthBackdrop } from '../components/auth/AuthShared.jsx';
 import useProfilePhoto from '../components/dashboard/photo/useProfilePhoto.js';
-import { admin } from '../data/admin.js';
+import { admin, adminWorkspace } from '../data/admin.js';
 import useAdminSettings from '../hooks/useAdminSettings.js';
 import useThemeMode from '../hooks/useThemeMode.js';
 
@@ -27,13 +27,9 @@ export default function AdminLayout() {
   return (
     <MotionConfig reducedMotion={settings.animations ? 'user' : 'always'}>
       <div className={`ad-shell ${theme.themeClass}${settings.animations ? '' : ' is-still'}`}>
-        {/* Same animated background as the student dashboard: the login-page class
-            brings the dots, grid, scan line and glow (styles/login.css). */}
-        <div className={`login-page ad-backdrop ${theme.themeClass}`} aria-hidden="true">
-          <AuthBackdrop />
-        </div>
+        <AdminBackdrop themeClass={theme.themeClass} />
         <div className="ad-content">
-          <AdminTopbar theme={theme} name={settings.name} photo={profilePhoto.photo} showBadge={settings.showBadge} />
+          <AdminTopbar workspace={adminWorkspace} theme={theme} name={settings.name} photo={profilePhoto.photo} showBadge={settings.showBadge} />
           <main className="ad-main"><Outlet context={{ theme, adminSettings, profilePhoto }} /></main>
         </div>
         <BackToTop showAfter={200} />

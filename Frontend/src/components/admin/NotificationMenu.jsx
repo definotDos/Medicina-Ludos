@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Bell, CheckCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { notifications } from '../../data/admin.js';
 import AdminIcon from './AdminIcon.jsx';
 import Dropdown from './Dropdown.jsx';
 
 /* The bell and its panel. Opening an item marks it as read.
    TODO: save what was read once the backend supports it; for now a refresh resets it. */
-export default function NotificationMenu({ showBadge }) {
+export default function NotificationMenu({ notifications, showBadge }) {
   const [readIds, setReadIds] = useState([]);
   const isUnread = (item) => !readIds.includes(item.id);
   const unreadCount = notifications.filter(isUnread).length;

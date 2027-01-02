@@ -8,7 +8,9 @@ import ScenarioSelection from './pages/ScenarioSelection.jsx';
 import SimulationGame from './pages/SimulationGame.jsx';
 import ResultsPage from './pages/ResultsPage.jsx';
 import {
-  AdminDashboard, AdminLayout, AdminPlaceholder, AdminSettings, AdminSystem, Dashboard, SignupPage, preloadPages,
+  AdminDashboard, AdminLayout, AdminPlaceholder, AdminSettings, AdminSystem, Dashboard, SignupPage,
+  ScenarioReview, ValidatorDashboard, ValidatorHistory, ValidatorLayout, ValidatorProfile, ValidatorQueue, ValidatorSettings,
+  preloadPages,
 } from './pages/lazyPages.js';
 import LoginProvider from './components/login/LoginProvider.jsx';
 import LogoutProvider from './components/logout/LogoutProvider.jsx';
@@ -36,6 +38,15 @@ export default function App() {
                 <Route path="system" element={<AdminSystem />} />
                 <Route path="settings" element={<AdminSettings />} />
                 <Route path="reports" element={<AdminPlaceholder title="Reports" />} />
+              </Route>
+              {/* TODO: restrict to validator accounts once the login returns a role. */}
+              <Route path="validator" element={<ValidatorLayout />}>
+                <Route index element={<ValidatorDashboard />} />
+                <Route path="queue" element={<ValidatorQueue />} />
+                <Route path="queue/:scenarioId" element={<ScenarioReview />} />
+                <Route path="profile" element={<ValidatorProfile />} />
+                <Route path="settings" element={<ValidatorSettings />} />
+                <Route path="history" element={<ValidatorHistory />} />
               </Route>
               <Route element={<MainLayout />}>
                 <Route index element={<LandingPage />} />
